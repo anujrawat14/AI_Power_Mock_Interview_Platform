@@ -30,3 +30,11 @@ const userSchema = new mongoose.Schema({
         immutable: true // Prevents the creation date from being modified later
     }
 })
+
+//pre is used
+//hash the password if it was modified
+userSchema.pre('save', async function() {
+    if(this.isModified('password')){
+        this.password=await bcrypt.hash(this.password,10);
+    }
+})
