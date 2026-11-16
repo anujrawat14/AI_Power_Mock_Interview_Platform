@@ -2,15 +2,17 @@
 const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors')
-const connectDB=require('./config/db')
+const connectDB = require('./config/db')
+const authRoutes = require("./routes/auth")
 
 
 require('dotenv').config()
+
+
 connectDB()
-
-
 const app = express()
 
+app.use('/auth', authRoutes)
 // middleware
 
 app.use(cors())
