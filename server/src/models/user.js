@@ -24,4 +24,9 @@ const userSchema = new mongoose.Schema({
         minLength: [8, "Password must be at least 8 characters"],
         select: false // Excludes password from query results by default
     },
+    createdAt: {
+        type: Date,
+        default: Date.now,
+        immutable: true // Prevents the creation date from being modified later
+    }
 })
