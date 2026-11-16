@@ -2,10 +2,11 @@
 const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors')
-const connectDB=require("./config/db")
+const connectDB=require('./config/db')
 
 
 require('dotenv').config()
+connectDB()
 
 
 const app = express()
@@ -27,6 +28,6 @@ app.get("/", (req, res) => {
 })
 
 
-app.listen(PORT,() => {
+app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`)
 })
