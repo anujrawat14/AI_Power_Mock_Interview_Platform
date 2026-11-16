@@ -16,3 +16,6 @@ out/
 # Build
 dist/
 build/
+
+# flow
+flow.md
