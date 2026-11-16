@@ -31,10 +31,10 @@ const userSchema = new mongoose.Schema({
     }
 })
 
-//pre is used
-//hash the password if it was modified
-userSchema.pre('save', async function() {
-    if(this.isModified('password')){
-        this.password=await bcrypt.hash(this.password,10);
+//pre('save') is middleware run before saving a document
+userSchema.pre('save', async function () {
+    // Hash the password before saving if it has been modified
+    if (this.isModified('password')) {
+        this.password = await bcrypt.hash(this.password, 10);
     }
 })
