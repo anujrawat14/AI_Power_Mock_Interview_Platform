@@ -1,9 +1,14 @@
 import Navbar from "@/components/Navbar";
 import "./globals.css";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="font-sans antialiased">
+    <html lang="en" className={cn("font-sans antialiased", "font-sans", geist.variable)}>
       <body className="min-h-screen flex flex-col">
         <Navbar/>
           {children}
