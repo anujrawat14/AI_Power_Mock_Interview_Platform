@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 
 const Navbar = () => {
@@ -16,6 +16,19 @@ const Navbar = () => {
         updatedAt: "2024-901-10-1",
         _id: "1213121"
     }
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 12);
+        window.addEventListener("scroll", onScroll, { passive: true })
+        return () => window.removeEventListener("scroll", onScroll)
+    }, [])
+
+
+    useEffect(() => {
+        setMobileOpen(false);
+    }, [pathname]);
+
+    
 
     const isLoggedIn = true  //authentication login
 
