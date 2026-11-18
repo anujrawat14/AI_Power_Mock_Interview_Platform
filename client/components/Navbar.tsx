@@ -1,6 +1,9 @@
+"use client"
+
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useEffect, useState } from 'react'
+
+import { useEffect, useState } from 'react'
 
 
 const Navbar = () => {
@@ -23,12 +26,11 @@ const Navbar = () => {
         return () => window.removeEventListener("scroll", onScroll)
     }, [])
 
-
     useEffect(() => {
-        setMobileOpen(false);
-    }, [pathname]);
+        setMobileOpen(true)
+    }, [pathname])
 
-    
+    const isActive = (path: string) => pathname === path
 
     const isLoggedIn = true  //authentication login
 
