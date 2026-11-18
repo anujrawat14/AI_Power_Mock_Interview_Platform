@@ -166,3 +166,27 @@ Routes connect incoming HTTP requests to their respective controller methods.
 | GET | `/api/auth/me` | `getMe` | Retrieve current user |
 
 
+### Step 9 – JWT Authentication Middleware
+
+**File:** `src/middleware/authMiddleware.js`
+
+The authentication middleware protects routes that require a logged-in user.
+
+**How it works:**
+
+1. Reads the JWT token from the request's `Authorization` header.
+2. Extracts the token from the `Bearer TOKEN` format.
+3. Uses `jwt.verify()` with `JWT_SECRET` to validate the token.
+4. Extracts the user ID from the verified token and attaches it to `req.userId`.
+5. Calls `next()` to allow access to the protected controller.
+
+If the token is missing or invalid, the middleware returns a `401 Unauthorized` response.
+
+**Protecting Routes:**
+
+```javascript
+route.get('/me', authProtected, getMe)
+```
+
+The middleware runs before `getMe`, ensuring that only authenticated requests can access the current user's details.
+
