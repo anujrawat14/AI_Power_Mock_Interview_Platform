@@ -81,7 +81,7 @@ const login = async (req, res) => {
     }
 }
 
-// t fetches the currently authenticated user's details
+// It fetches the currently authenticated user's details
 
 const getMe = async (req, res) => {
     try {
