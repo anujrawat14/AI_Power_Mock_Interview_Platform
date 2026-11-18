@@ -8,8 +8,8 @@ route.post('/register', register)
 route.post('/login', login)
 
 // authMiddleware = Protect the /me route by verifying the user's JWT token
-route.get('/me', getMe)
-// route.get('/me', authMiddleware, getMe)
+// route.get('/me', getMe)
+route.get('/me', authMiddleware, getMe)
 
 
 module.exports = route
