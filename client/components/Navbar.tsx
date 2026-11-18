@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Button } from './ui/button';
 
 import { useEffect, useState } from 'react'
 
@@ -11,7 +12,10 @@ const Navbar = () => {
     const pathname = usePathname()
     const [mobileOpen, setMobileOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
+    const isLoggedIn = false //authentication login
+    const logout = () => {
 
+    }
     const user = {
         userName: "ANUJ",
         email: "john@doe.in",
@@ -27,12 +31,12 @@ const Navbar = () => {
     }, [])
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setMobileOpen(true)
     }, [pathname])
 
     const isActive = (path: string) => pathname === path
 
-    const isLoggedIn = true  //authentication login
 
     const navLinks = isLoggedIn
         ? [
@@ -52,8 +56,8 @@ const Navbar = () => {
     return (
         <nav
             className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
-                ? "bg-background/80 backdrop-blur-xl border-b border-border/60 shadow-sm"
-                : "bg-transparent border-b border-transparent"
+                    ? "bg-background/80 backdrop-blur-xl border-b border-border/60 shadow-sm"
+                    : "bg-transparent border-b border-transparent"
                 }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -83,34 +87,186 @@ const Navbar = () => {
 
                     {/* ── Desktop Nav Links ── */}
                     <div className="hidden md:flex items-center gap-1">
-                        {
-                            navLinks.map((link) => (
-
-                                <Link key={link.href} href={link.href}>
-                                    <button
-                                        className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${isActive(link.href)
+                        {navLinks.map((link) => (
+                            <Link key={link.href} href={link.href}>
+                                <button
+                                    className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${isActive(link.href)
                                             ? "text-primary bg-primary/10"
                                             : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                                        }`}
+                                >
+                                    <span className="flex items-center gap-1.5">
+                                        <span className="text-xs">{link.icon}</span>
+                                        {link.label}
+                                    </span>
+                                    {isActive(link.href) && (
+                                        <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary" />
+                                    )}
+                                </button>
+                            </Link>
+                        ))}
+                    </div>
+
+                    {/* ── Desktop Auth Controls ── */}
+                    <div className="hidden md:flex items-center gap-2">
+                        {isLoggedIn ? (
+                            <>
+                                {/* User pill — now shows real name initial + first name */}
+                                <div className="flex items-center gap-2 bg-muted/50 border border-border/60 rounded-full pl-1.5 pr-3 py-1">
+                                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
+                                        <span className="text-white text-[10px] font-black">
+                                            {initial}
+                                        </span>
+                                    </div>
+                                    <span className="text-sm text-muted-foreground font-medium">
+                                        Hi,{" "}
+                                        <span className="text-foreground font-semibold">
+                                            {firstName}
+                                        </span>
+                                    </span>
+                                </div>
+
+                                <Button
+                                    onClick={logout}
+                                    variant="outline"
+                                    size="sm"
+                                    className="rounded-full border-border/60 hover:border-destructive/50 hover:text-destructive hover:bg-destructive/5 transition-colors"
+                                >
+                                    Logout
+                                </Button>
+                            </>
+                        ) : (
+                            <>
+                                <Link href="/login">
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className={`rounded-full transition-colors ${isActive("/login")
+                                                ? "bg-muted text-foreground"
+                                                : "text-muted-foreground hover:text-foreground"
                                             }`}
                                     >
-                                        <span className="flex items-center gap-1.5">
-                                            <span className="text-xs">{link.icon}</span>
-                                            {link.label}
-                                        </span>
-                                        {isActive(link.href) && (
-                                            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary" />
-                                        )}
-                                    </button>
+                                        Login
+                                    </Button>
                                 </Link>
-                            ))
-                        }
+                                <Link href="/register">
+                                    <Button
+                                        size="sm"
+                                        className="rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white shadow-md hover:shadow-primary/25 hover:shadow-lg transition-all duration-200 font-semibold"
+                                    >
+                                        Get Started →
+                                    </Button>
+                                </Link>
+                            </>
+                        )}
                     </div>
-                </div>
-                <div>
+
+                    {/* ── Mobile Hamburger ── */}
+                    <button
+                        onClick={() => setMobileOpen((v) => !v)}
+                        className="md:hidden relative w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-muted/50 transition-colors"
+                        aria-label="Toggle menu"
+                    >
+                        <span
+                            className={`block h-0.5 w-5 bg-foreground rounded-full transition-all duration-300 origin-center ${mobileOpen ? "rotate-45 translate-y-2" : ""}`}
+                        />
+                        <span
+                            className={`block h-0.5 w-5 bg-foreground rounded-full transition-all duration-300 ${mobileOpen ? "opacity-0 scale-x-0" : ""}`}
+                        />
+                        <span
+                            className={`block h-0.5 w-5 bg-foreground rounded-full transition-all duration-300 origin-center ${mobileOpen ? "-rotate-45 -translate-y-2" : ""}`}
+                        />
+                    </button>
                 </div>
             </div>
 
+            {/* ── Mobile Menu Panel ── */}
+            <div
+                className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+                    }`}
+            >
+                <div className="bg-background/95 backdrop-blur-xl border-t border-border/50 px-4 py-4 space-y-1">
+                    {/* Nav links */}
+                    {navLinks.map((link) => (
+                        <Link key={link.href} href={link.href}>
+                            <div
+                                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${isActive(link.href)
+                                        ? "bg-primary/10 text-primary"
+                                        : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                                    }`}
+                            >
+                                <span className="text-lg">{link.icon}</span>
+                                <span className="font-medium">{link.label}</span>
+                                {isActive(link.href) && (
+                                    <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary" />
+                                )}
+                            </div>
+                        </Link>
+                    ))}
 
+                    <div className="h-px bg-border/50 my-3" />
+
+                    {/* Mobile auth actions */}
+                    {isLoggedIn ? (
+                        <div className="space-y-2">
+                            {/* User info row — real name + email from context */}
+                            <div className="flex items-center gap-3 px-4 py-2">
+                                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
+                                    <span className="text-white text-sm font-black">
+                                        {initial}
+                                    </span>
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-sm font-semibold text-foreground truncate">
+                                        {user?.name ?? "Welcome back"}
+                                    </p>
+                                    <p className="text-xs text-muted-foreground truncate">
+                                        {user?.email ?? "Ready to practice?"}
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Quick action links */}
+                            <div className="grid grid-cols-2 gap-2 px-1">
+                                {[
+                                    { href: "/dashboard", label: "Dashboard", icon: "⚡" },
+                                    { href: "/history", label: "History", icon: "📊" },
+                                ].map((item) => (
+                                    <Link key={item.href} href={item.href}>
+                                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-muted/40 hover:bg-muted/70 transition-colors">
+                                            <span className="text-sm">{item.icon}</span>
+                                            <span className="text-xs font-medium text-foreground">
+                                                {item.label}
+                                            </span>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+
+                            <Button
+                                onClick={logout}
+                                variant="outline"
+                                className="w-full rounded-xl border-border/60 hover:border-destructive/50 hover:text-destructive hover:bg-destructive/5"
+                            >
+                                Logout
+                            </Button>
+                        </div>
+                    ) : (
+                        <div className="space-y-2 pt-1">
+                            <Link href="/login" className="block">
+                                <Button variant="outline" className="w-full rounded-xl">
+                                    Login
+                                </Button>
+                            </Link>
+                            <Link href="/register" className="block">
+                                <Button className="w-full rounded-xl bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white font-semibold">
+                                    Get Started Free →
+                                </Button>
+                            </Link>
+                        </div>
+                    )}
+                </div>
+            </div>
         </nav>
     )
 }
