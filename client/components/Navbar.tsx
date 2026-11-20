@@ -55,8 +55,8 @@ const Navbar = () => {
     return (
         <nav
             className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
-                    ? "bg-background/80 backdrop-blur-xl border-b border-border/60 shadow-sm"
-                    : "bg-transparent border-b border-transparent"
+                ? "bg-background/80 backdrop-blur-xl border-b border-border/60 shadow-sm"
+                : "bg-transparent border-b border-transparent"
                 }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -90,8 +90,8 @@ const Navbar = () => {
                             <Link key={link.href} href={link.href}>
                                 <button
                                     className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${isActive(link.href)
-                                            ? "text-primary bg-primary/10"
-                                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                                        ? "text-primary bg-primary/10"
+                                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                                         }`}
                                 >
                                     <span className="flex items-center gap-1.5">
@@ -141,8 +141,8 @@ const Navbar = () => {
                                         variant="ghost"
                                         size="sm"
                                         className={`rounded-full transition-colors ${isActive("/login")
-                                                ? "bg-muted text-foreground"
-                                                : "text-muted-foreground hover:text-foreground"
+                                            ? "bg-muted text-foreground"
+                                            : "text-muted-foreground hover:text-foreground"
                                             }`}
                                     >
                                         Login
@@ -190,8 +190,8 @@ const Navbar = () => {
                         <Link key={link.href} href={link.href}>
                             <div
                                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${isActive(link.href)
-                                        ? "bg-primary/10 text-primary"
-                                        : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                                    ? "bg-primary/10 text-primary"
+                                    : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                                     }`}
                             >
                                 <span className="text-lg">{link.icon}</span>
