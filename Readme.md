@@ -24,18 +24,18 @@ npm install bcryptjs cors dotenv express groq-sdk jsonwebtoken mongoose multer p
 
 ### What Each Library Does
 
-| Package | Purpose |
-|---|---|
-| `bcryptjs` | Hash and compare passwords |
-| `cors` | Allow frontend-backend communication |
-| `dotenv` | Load environment variables from `.env` |
-| `express` | Backend framework for APIs and routes |
-| `groq-sdk` | Integrate Groq AI models |
-| `jsonwebtoken` | Generate and verify JWT tokens |
-| `mongoose` | MongoDB object modeling |
-| `multer` | Handle file uploads |
-| `pdf-parse` | Extract text from PDFs |
-| `pdfjs-dist` | PDF processing and parsing |
+| Package        | Purpose                                |
+| -------------- | -------------------------------------- |
+| `bcryptjs`     | Hash and compare passwords             |
+| `cors`         | Allow frontend-backend communication   |
+| `dotenv`       | Load environment variables from `.env` |
+| `express`      | Backend framework for APIs and routes  |
+| `groq-sdk`     | Integrate Groq AI models               |
+| `jsonwebtoken` | Generate and verify JWT tokens         |
+| `mongoose`     | MongoDB object modeling                |
+| `multer`       | Handle file uploads                    |
+| `pdf-parse`    | Extract text from PDFs                 |
+| `pdfjs-dist`   | PDF processing and parsing             |
 
 ### Step 4 – Install Development Dependency
 
@@ -75,12 +75,12 @@ npm run dev
 
 **Important concepts:**
 
-| Method | Purpose |
-|---|---|
-| `mongoose.connect()` | Establish connection with MongoDB |
-| `async/await` | Handle asynchronous database operations |
-| `try-catch` | Handle connection errors |
-| `process.exit(1)` | Terminate application if connection fails |
+| Method               | Purpose                                   |
+| -------------------- | ----------------------------------------- |
+| `mongoose.connect()` | Establish connection with MongoDB         |
+| `async/await`        | Handle asynchronous database operations   |
+| `try-catch`          | Handle connection errors                  |
+| `process.exit(1)`    | Terminate application if connection fails |
 
 **Connection flow:**
 
@@ -106,12 +106,12 @@ A Mongoose Schema defines the structure and validation rules for user documents 
 
 **User Schema Fields:**
 
-| Field | Important Properties |
-|---|---|
-| `userName` | Required, unique, trim, minLength, maxLength |
-| `email` | Required, unique, lowercase, trim, regex validation |
-| `password` | Required, minimum 8 characters, `select: false` |
-| `createdAt` | Default: `Date.now`, immutable |
+| Field       | Important Properties                                |
+| ----------- | --------------------------------------------------- |
+| `userName`  | Required, unique, trim, minLength, maxLength        |
+| `email`     | Required, unique, lowercase, trim, regex validation |
+| `password`  | Required, minimum 8 characters, `select: false`     |
+| `createdAt` | Default: `Date.now`, immutable                      |
 
 **Password Security:**
 
@@ -159,11 +159,11 @@ Controllers contain the actual logic for handling authentication requests.
 
 Routes connect incoming HTTP requests to their respective controller methods.
 
-| HTTP Method | Endpoint | Controller | Purpose |
-|---|---|---|---|
-| POST | `/api/auth/register` | `register` | Register a new user |
-| POST | `/api/auth/login` | `login` | Authenticate user |
-| GET | `/api/auth/me` | `getMe` | Retrieve current user |
+| HTTP Method | Endpoint             | Controller | Purpose               |
+| ----------- | -------------------- | ---------- | --------------------- |
+| POST        | `/api/auth/register` | `register` | Register a new user   |
+| POST        | `/api/auth/login`    | `login`    | Authenticate user     |
+| GET         | `/api/auth/me`       | `getMe`    | Retrieve current user |
 
 
 ### Step 9 – JWT Authentication Middleware
@@ -190,3 +190,116 @@ route.get('/me', authProtected, getMe)
 
 The middleware runs before `getMe`, ensuring that only authenticated requests can access the current user's details.
 
+
+### Step 10. Frontend – Navbar
+
+**Component:** `Navbar.tsx`
+
+The Navbar provides navigation and authentication-related actions throughout the application.
+
+### Main Features
+
+- **Logo:** Displays MockInterview branding.
+- **Navigation Links:** Shows different links depending on login status.
+- **Authentication Controls:** Displays Login and Get Started for logged-out users; user information and Logout for logged-in users.
+- **Responsive Design:** Desktop navigation and mobile hamburger menu.
+- **Active Route:** Highlights the current page.
+- **Scroll Effect:** Changes navbar background and appearance when scrolling.
+
+
+
+## Step 11 . Frontend – Login Page
+
+**Component:** `app/login/page.tsx`
+
+The Login page allows existing users to access their accounts using email and password.
+
+### Main Features
+
+- Email and password inputs.
+- Controlled form using React state.
+- Input validation using HTML `required`.
+- Loading state for login requests.
+- Error message display.
+- Link to the Register page.
+
+### Important Concepts
+
+| Concept            | Purpose                                    |
+| ------------------ | ------------------------------------------ |
+| `useState()`       | Stores form data, loading and error states |
+| `handleChange()`   | Updates form data when inputs change       |
+| `handleSubmit()`   | Handles form submission                    |
+| `preventDefault()` | Prevents default page reload               |
+| `useAuth()`        | Provides login functionality               |
+| shadcn/ui `Input`  | Reusable input fields                      |
+| shadcn/ui `Card`   | Login form container                       |
+| shadcn/ui `Button` | Login button                               |
+| Next.js `Link`     | Navigates to Register page                 |
+
+
+## Step 12. Frontend – Register Page
+
+**Component:** `app/register/page.tsx`
+
+The Register page allows new users to create an account using their username, email and password.
+
+### Main Features
+
+- Username, email and password inputs.
+- Controlled form using React state.
+- Input validation using HTML `required`.
+- Loading state during registration.
+- Error message display.
+- Link to the Login page.
+
+### Important Concepts
+
+| Concept            | Purpose                                    |
+| ------------------ | ------------------------------------------ |
+| `useState()`       | Stores form data, loading and error states |
+| `handleChange()`   | Updates the corresponding input field      |
+| `handleSubmit()`   | Handles registration form submission       |
+| `preventDefault()` | Prevents default page reload               |
+| `useAuth()`        | Provides registration functionality        |
+| shadcn/ui `Input`  | Reusable input fields                      |
+| shadcn/ui `Card`   | Registration form container                |
+| shadcn/ui `Button` | Registration button                        |
+| Next.js `Link`     | Navigates to Login page                    |
+
+
+
+The frontend communicates with the backend through HTTP requests.
+
+```text
+       Next.js Frontend
+              |
+              v
+       User Interaction
+              |
+              v
+       Form Submission
+              |
+              v
+       useAuth Hook
+              |
+              v
+       Express Backend
+              |
+              v
+       Auth Controller
+              |
+              v
+         User Model
+              |
+              v
+          MongoDB
+              |
+              v
+        JSON Response
+              |
+              v
+       Update Frontend
+```
+
+**Important:** `useAuth()` will act as the connection between the frontend authentication pages and backend authentication APIs. It has not been implemented yet.
