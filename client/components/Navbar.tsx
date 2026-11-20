@@ -13,9 +13,7 @@ const Navbar = () => {
     const [mobileOpen, setMobileOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
     const isLoggedIn = false //authentication login
-    const logout = () => {
 
-    }
     const user = {
         userName: "ANUJ",
         email: "john@doe.in",
@@ -23,6 +21,8 @@ const Navbar = () => {
         updatedAt: "2024-901-10-1",
         _id: "1213121"
     }
+
+    const logout = () => { }
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 12);
