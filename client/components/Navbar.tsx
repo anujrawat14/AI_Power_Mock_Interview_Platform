@@ -31,10 +31,8 @@ const Navbar = () => {
     }, [])
 
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setMobileOpen(true)
+        setMobileOpen(false)
     }, [pathname])
-
     const isActive = (path: string) => pathname === path
 
     const navLinks = isLoggedIn
@@ -87,7 +85,10 @@ const Navbar = () => {
                     {/* ── Desktop Nav Links ── */}
                     <div className="hidden md:flex items-center gap-1">
                         {navLinks.map((link) => (
-                            <Link key={link.href} href={link.href}>
+                            <Link
+                                key={link.href}
+                                href={link.href}
+                                onClick={() => setMobileOpen(false)}>
                                 <button
                                     className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${isActive(link.href)
                                         ? "text-primary bg-primary/10"
