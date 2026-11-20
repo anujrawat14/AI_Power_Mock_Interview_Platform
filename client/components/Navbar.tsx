@@ -37,7 +37,6 @@ const Navbar = () => {
 
     const isActive = (path: string) => pathname === path
 
-
     const navLinks = isLoggedIn
         ? [
             { href: "/dashboard", label: "Dashboard", icon: "⚡" },
