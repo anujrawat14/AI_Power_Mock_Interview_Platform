@@ -5,7 +5,8 @@ const USER_KEY = "user"
 export interface storedUser {
     id: string,
     email: string,
-    name: string
+    name: string,
+    createdAt: string
 }
 
 // Retrieve the authentication token.
