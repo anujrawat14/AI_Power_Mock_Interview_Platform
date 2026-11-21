@@ -13,7 +13,7 @@ export const getToken = () => {
     return localStorage.getItem(TOKEN_KEY);
 }
 
-
+//Store the authentication token.
 export const setToken = (token: string): void => {
     if (typeof window === "undefined") return;
     localStorage.setItem(TOKEN_KEY, token)
