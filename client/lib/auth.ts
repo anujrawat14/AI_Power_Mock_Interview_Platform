@@ -9,6 +9,7 @@ export interface storedUser {
 
 // Retrieve the authentication token.
 export const getToken = () => {
+    // server main run krega toh null return hoga
     if (typeof window === "undefined") return null;
     return localStorage.getItem(TOKEN_KEY);
 }
@@ -19,10 +20,12 @@ export const setToken = (token: string): void => {
     localStorage.setItem(TOKEN_KEY, token)
 }
 
+// used during logout.
 export const removeToken = (): void => {
     localStorage.removeItem(TOKEN_KEY)
 }
 
+// retrieve stored user information.
 export const getStoredUser = (): storedUser | null => {
     if (typeof window === "undefined") return null;
     try {
@@ -35,17 +38,22 @@ export const getStoredUser = (): storedUser | null => {
     }
 }
 
+// Store user information.
 export const setStoredUSer = (user: storedUser): void => {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
 }
 
+// Remove only the stored user information.
 export const removeStoredUser = (): void => {
+    if (typeof window === "undefined") return;
     localStorage.removeItem(USER_KEY);
-};
+}
 
+// Clear all authentication-related information.
 export const clearAuth = (): void => {
     removeToken();
     removeStoredUser();
 };
 
+// heck whether a token exists.
 export const isAuthenticated = (): boolean => !!getToken();
