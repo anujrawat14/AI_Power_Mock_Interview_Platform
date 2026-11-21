@@ -7,10 +7,12 @@ export interface storedUser {
     name: string
 }
 
+// Retrieve the authentication token.
 export const getToken = () => {
     if (typeof window === "undefined") return null;
     return localStorage.getItem(TOKEN_KEY);
 }
+
 
 export const setToken = (token: string): void => {
     if (typeof window === "undefined") return;
