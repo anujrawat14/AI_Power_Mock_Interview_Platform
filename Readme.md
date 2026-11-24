@@ -303,3 +303,43 @@ The frontend communicates with the backend through HTTP requests.
 ```
 
 **Important:** `useAuth()` will act as the connection between the frontend authentication pages and backend authentication APIs. It has not been implemented yet.
+
+
+## Step 12. Frontend – Axios Instance
+
+**File:** `lib/axios.ts`
+
+Created a centralized Axios instance to handle communication between the frontend and backend.
+
+### Main Features
+
+- Configured base URL using `NEXT_PUBLIC_API_URL`.
+- Set default `Content-Type: application/json`.
+- Set request timeout to 15 seconds.
+- Request interceptor automatically attaches JWT token from Local Storage.
+- Sends token using `Authorization: Bearer <token>`.
+- Response interceptor handles `401 Unauthorized` errors.
+- Clears stale authentication data and redirects to the Login page.
+
+## Step 13. Frontend – Auth Context
+
+**File:** `context/AuthContext.tsx`
+
+Created a global Auth Context to manage authentication state across the application.
+
+### Main Features
+
+- Created `AuthContext` using React Context API.
+- Created `AuthProvider` to share authentication data with child components.
+- Managed user, token and loading state using `useState`.
+- Used `useEffect` to restore authentication data from Local Storage on initial load.
+- Implemented login using `/api/auth/login`.
+- Implemented registration using `/api/auth/register`.
+- Stored JWT token and user information in Local Storage.
+- Implemented logout to clear authentication data.
+- Implemented `refreshUser()` using `/api/auth/me`.
+- Used `useCallback` to memoize authentication functions.
+- Used `useMemo` to optimize the context value.
+- Used Next.js router for navigation after authentication.
+
+step 14= intervies schema
