@@ -1,31 +1,40 @@
 const Groq = require("groq-sdk")
-const interview = require("../models/interview")
+const Interview = require("../models/interview")
 
+//initialize Groq
 const groq = new Groq({
-    apiKeys: process.env.Groq_Api_Key
+    apiKey: process.env.Groq_Api_Key
 })
 
-//prompt
-
+//System prompt=gives a prompt to groq and tells how to behave
 const systemPrompt = (domain) => `
 You are a senior technical interviewer conducting a mock interview for a ${domain} developer role.
 Ask one clear, specific technical question at a time.
 After the candidate answers, provide feedback and the next question.
 
 Return ONLY the question, nothing else.
-
-
 `.trim()
 
-//start interview
-
+//start interview function
 const startInterview = async (req, res) => {
     try {
         const domain = req.body
         if (!domain) {
             return res.status(400).json({ message: "Domani required" })
         }
-        const completion = await groq.chat.completion.create({})
+        const completion = await groq.chat.completion.create({
+            model: "openai/gpt-oss-120b",
+            messages: [{ role: "system", contents: systemPrompt(domain) }, { role: "user", content: `Start the interview. Ask me the first ${domain} technical question. Only ask the question, no preamble.` }],
+            temperature: 0.7//controls how creative or predictable the AI's responses are.
+        })
+
+        const firstQuestion = completion.choices[0].message.content || "tell me about yourself and experience with "
+        const interview = await Interview.create({
+            userId: req.user._id,
+            domain,
+            message: [{ role: "ai", content: firstQuestion }],
+        })
+        res.status(201).json({ sessionId: interview.id, question: firstQuestion })
     } catch (error) {
         console.error("error staring interview : ", error);
         res.status(500).json({ message: "Server error" })
