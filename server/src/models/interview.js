@@ -1,9 +1,11 @@
 const mongoose = require('mongoose')
 
 const messageSchema = new mongoose.Schema({
-    role: { type: String },
-    content: { type: String },
-    timestamp: { type: Date }
+
+    role: { type: String, enum: ["ai", "user"], required: true },
+    content: { type: String, required: true },
+    timestamp: { type: Date, default: Date.now },
+
 })
 
 const interviewSchema = new mongoose.Schema({
