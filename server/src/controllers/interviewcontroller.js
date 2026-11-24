@@ -1,4 +1,5 @@
 const Groq = require("groq-sdk")
+const interview = require("../models/interview")
 
 const groq = new Groq({
     apiKeys: process.env.Groq_Api_Key
@@ -15,3 +16,19 @@ Return ONLY the question, nothing else.
 
 
 `.trim()
+
+//start interview
+
+const startInterview = async (req, res) => {
+    try {
+        const domain = req.body
+        if (!domain) {
+            return res.status(400).json({ message: "Domani required" })
+        }
+        const completion = await groq.chat.completion.create({})
+    } catch (error) {
+        console.error("error staring interview : ", error);
+        res.status(500).json({ message: "Server error" })
+
+    }
+}
