@@ -9,15 +9,17 @@ const messageSchema = new mongoose.Schema({
 })
 
 const interviewSchema = new mongoose.Schema({
-    userId: { type: mongoose.Schema.Types.ObjectId },
-    domain: { type: String },
-    store: { type: Number },
-    duration: { type: Number },
-    questionsAnswers: { type: Number },
-    message: [messageSchema],
-    feedback: { type: String },
-    isComplete: { type: Boolean },
-    createdAt: { type: Date }
+
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    domain: { type: String, required: true },
+    score: { type: Number, default: 0 },
+    duration: { type: Number, default: 0 }, // minutes
+    questionsAnswered: { type: Number, default: 0 },
+    messages: [MessageSchema],
+    feedback: { type: String, default: "" },
+    isComplete: { type: Boolean, default: false },
+    createdAt: { type: Date, default: Date.now },
+    
 })
 
 module.exports = mongoose.model('Interview', interviewSchema)
