@@ -45,9 +45,16 @@ const startInterview = async (req, res) => {
         const interview = await Interview.create({
             userId: req.user._id,
             domain,
-            message: [{ role: "ai", content: firstQuestion }],
+            message: [
+                {
+                    role: "ai",
+                    content: firstQuestion
+                }
+            ],
         })
+        // Send response to frontend
         res.status(201).json({ sessionId: interview.id, question: firstQuestion })
+
     } catch (error) {
         console.error("error staring interview : ", error);
         res.status(500).json({ message: "Server error" })
