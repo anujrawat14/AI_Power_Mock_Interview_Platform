@@ -18,4 +18,4 @@ const interviewSchema = new mongoose.Schema({
     createdAt: { type: Date }
 })
 
-module.exports = mongoose.model('Interview', "interviewSchema")
+module.exports = mongoose.model('Interview', interviewSchema)
