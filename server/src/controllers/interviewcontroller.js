@@ -43,7 +43,7 @@ const startInterview = async (req, res) => {
 
         //save interview in  Monogose database
         const interview = await Interview.create({
-            userId: req.user._id,
+            userId: req.userId,
             domain,
             message: [
                 {
@@ -57,6 +57,90 @@ const startInterview = async (req, res) => {
 
     } catch (error) {
         console.error("error staring interview : ", error);
+        res.status(500).json({ message: "Server error" })
+
+    }
+}
+
+//submit answer
+const submitAnswer = async (req, res) => {
+    try {
+        const {
+            sessionId,
+            answer,
+            domain = "General",
+            questionAnswer = 0
+        } = req.body
+
+        if (!sessionId && !answer) {
+            return res.status(400).json({ message: "session id and answer are required" })
+        }
+
+        const interview = await Interview.findOne({ _id: sessionId, userId: req.userId })
+
+        if (!interview) {
+            res.status(404).json({ message: "interview session not found" })
+        }
+        const feedBackResponse = await groq.chat.completion.create({
+            model: "openai/gpt-oss-120b",
+            messages: [
+                {
+                    role: "user",
+                    content: `You are an expert ${domain} interview evaluator.
+                        Provide constructive feedback on this interview answer in 2-3 sentences.
+                        Focus on:
+                        - Clarity and structure of the response
+                        - Technical accuracy and depth
+                        - Communication skills
+                        - Areas for improvement
+
+                        Answer: "${answer}"
+
+                        Return ONLY the feedback, no additional text.`,
+                }
+            ],
+            temperature: 0.7,
+            max_token: 200
+        })
+        const feedback = feedBackResponse.choices[0].message.content
+
+        const isComplete = questionAnswer >= 2;
+        interview.messages.push({ role: "user", content: answer, timestamp: new Date() })
+        interview.messages.push({ role: "ai", content: feedback, timestamp: new Date() })
+
+        if (isComplete) {
+            const scoreResponse = await groq.chat.completions.create({
+                model: "openai/gpt-oss-120b",
+                messages: [
+                    {
+                        role: "user",
+                        content: `Rate this interview answer on a scale of 1-100 for a ${domain} position.
+                        Consider technical accuracy, communication, and problem-solving.
+                        Return ONLY a number between 10-100, nothing else.
+                        Answer: "${answer}"`,
+                    }
+                ],
+                temperature: 0.7,
+                max_tokens: 10
+            })
+            const scoreRaw = scoreResponse.choices[0].message.content.trim();
+            const score = Math.max(10, Math.min(100, parseInt(scoreRaw) || 75));
+
+            interview.score = score
+            interview.isComplete = true
+            interview.feedback = feedback
+            interview.duration = Math.max(1, Math.round((Date.now() - interview.createdAt.getTime()) / 60000));
+
+            await interview.save();
+
+            res.json({
+                feedback, score, isComplete: true, message: "Interview complete,final feedback and score provided"
+            })
+        }
+        //second question
+
+    } catch (error) {
+        console.error("Error submitting answer :", error);
         res.status(500).json({ message: "Server error" })
 
     }
