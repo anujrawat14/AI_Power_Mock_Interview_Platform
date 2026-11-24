@@ -18,17 +18,30 @@ Return ONLY the question, nothing else.
 //start interview function
 const startInterview = async (req, res) => {
     try {
-        const domain = req.body
+        const { domain } = req.body
         if (!domain) {
             return res.status(400).json({ message: "Domani required" })
         }
-        const completion = await groq.chat.completion.create({
+        //generate first question using Groq 
+        const completion = await groq.chat.completions.create({
             model: "openai/gpt-oss-120b",
-            messages: [{ role: "system", contents: systemPrompt(domain) }, { role: "user", content: `Start the interview. Ask me the first ${domain} technical question. Only ask the question, no preamble.` }],
+            messages: [
+                {
+                    role: "system",
+                    content: systemPrompt(domain)
+                },
+                {
+                    role: "user",
+                    content: `Start the interview. Ask me the first ${domain} technical question. Only ask the question, no preamble.`
+                }
+            ],
             temperature: 0.7//controls how creative or predictable the AI's responses are.
         })
 
+        //extract ai question
         const firstQuestion = completion.choices[0].message.content || "tell me about yourself and experience with "
+
+        //save interview in  Monogose database
         const interview = await Interview.create({
             userId: req.user._id,
             domain,
