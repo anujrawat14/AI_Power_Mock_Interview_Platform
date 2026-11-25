@@ -178,11 +178,21 @@ const submitAnswer = async (req, res) => {
 }
 
 //get all completed answer
-const getInterviews = (req, res) => {
+const getInterviews = async (req, res) => {
     try {
+        const interviews = await Interview.find({ userId: req.userId, isComplete: true })
+            .select("domain score duration questionAnswer createdAt")
+            .sort({ createdAt: -1 })
+
+        const Mapped = interviews.map((i) => ({
+            id: i._id,
+            topic: i.domain,
+            score: i.score,
+            duration: i.duration,
+            date: i.createdAt,
+        }))
 
     } catch (error) {
-        console.error("Server error : ", error);
-        
+        res.status(500), json({ message: "Failed to fetch interviews", error: error.message })
     }
 }
