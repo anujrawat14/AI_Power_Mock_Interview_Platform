@@ -4,7 +4,7 @@ const authMiddleware = require('../middleware/authMiddleware')
 
 const router = express.Router()
 
-router.use(protect)
+router.use(authMiddleware)
 
 router.post('/start', startInterview)
 router.post('/submit', submitAnswer)
