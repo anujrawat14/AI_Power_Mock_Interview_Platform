@@ -192,7 +192,27 @@ const getInterviews = async (req, res) => {
             date: i.createdAt,
         }))
 
+        res.json({ interviews: Mapped })
+
     } catch (error) {
         res.status(500), json({ message: "Failed to fetch interviews", error: error.message })
+    }
+}
+
+//get single interview
+const getInterview = async (req, res) => {
+    try {
+        const interview = await Interview.findOne({
+            _id: req.params.id,
+            userId: req.userId
+        })
+        if (!interview) {
+            return res.status(404).json({ message: "Interview not found" })
+        }
+        res.json({ interview })
+    } catch (error) {
+        res.status(500).json({
+            message: "Server error", error: err.message
+        })
     }
 }
