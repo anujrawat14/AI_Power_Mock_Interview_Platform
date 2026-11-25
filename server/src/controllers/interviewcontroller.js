@@ -123,6 +123,7 @@ const submitAnswer = async (req, res) => {
                 temperature: 0.7,
                 max_tokens: 10
             })
+            
             const scoreRaw = scoreResponse.choices[0].message.content.trim();
             const score = Math.max(10, Math.min(100, parseInt(scoreRaw) || 75));
 
