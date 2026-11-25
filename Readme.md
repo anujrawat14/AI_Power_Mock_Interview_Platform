@@ -353,10 +353,10 @@ The Interview Schema stores the details of each mock interview conducted by a us
 
 A separate schema is created to store individual messages exchanged during an interview.
 
-| Field | Description |
-|---|---|
-| `role` | Identifies who sent the message (`ai` or `user`). |
-| `content` | Stores the actual message or question. |
+| Field       | Description                                                                 |
+| ----------- | --------------------------------------------------------------------------- |
+| `role`      | Identifies who sent the message (`ai` or `user`).                           |
+| `content`   | Stores the actual message or question.                                      |
 | `timestamp` | Stores when the message was created. Defaults to the current date and time. |
 
 - `enum: ["ai", "user"]` restricts the role to these two values.
@@ -364,17 +364,17 @@ A separate schema is created to store individual messages exchanged during an in
 
 ### 2. Interview Schema
 
-| Field | Description |
-|---|---|
-| `userId` | References the User document using ObjectId. |
-| `domain` | Stores the interview domain (Python, Java, MERN, etc.). |
-| `score` | Stores the interview score. Default: `0`. |
-| `duration` | Stores interview duration in minutes. Default: `0`. |
-| `questionsAnswered` | Stores the number of questions answered. Default: `0`. |
-| `messages` | Stores all AI and user messages using an array of message documents. |
-| `feedback` | Stores AI-generated interview feedback. Default: empty string. |
-| `isComplete` | Indicates whether the interview is completed. Default: `false`. |
-| `createdAt` | Stores the interview creation date. Default: current date and time. |
+| Field               | Description                                                          |
+| ------------------- | -------------------------------------------------------------------- |
+| `userId`            | References the User document using ObjectId.                         |
+| `domain`            | Stores the interview domain (Python, Java, MERN, etc.).              |
+| `score`             | Stores the interview score. Default: `0`.                            |
+| `duration`          | Stores interview duration in minutes. Default: `0`.                  |
+| `questionsAnswered` | Stores the number of questions answered. Default: `0`.               |
+| `messages`          | Stores all AI and user messages using an array of message documents. |
+| `feedback`          | Stores AI-generated interview feedback. Default: empty string.       |
+| `isComplete`        | Indicates whether the interview is completed. Default: `false`.      |
+| `createdAt`         | Stores the interview creation date. Default: current date and time.  |
 
 ### 3. Important Concepts
 
@@ -391,7 +391,6 @@ module.exports = mongoose.model('Interview', interviewSchema)
 ```
 
 Creates and exports the Interview model, which is used to perform database operations such as creating, finding, updating, and deleting interview records.
-
 
 
 
@@ -513,4 +512,5 @@ module.exports = {
 ```
 
 Exports all four controller functions so they can be connected to the interview routes.
+
 
