@@ -162,6 +162,14 @@ const submitAnswer = async (req, res) => {
             max_tokens: 150
         })
 
+        const nextQuestion = nextQuestionResponse.choices[0].message.content.trim()
+
+        await interview.save()
+
+        return res.json({
+            feedback, nextQuestion, isComplete: false
+        })
+
     } catch (error) {
         console.error("Error submitting answer :", error);
         res.status(500).json({ message: "Server error" })
