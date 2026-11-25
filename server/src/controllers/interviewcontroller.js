@@ -176,3 +176,13 @@ const submitAnswer = async (req, res) => {
 
     }
 }
+
+//get all completed answer
+const getInterviews = (req, res) => {
+    try {
+
+    } catch (error) {
+        console.error("Server error : ", error);
+        
+    }
+}
