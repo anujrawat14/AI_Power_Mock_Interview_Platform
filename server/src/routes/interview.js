@@ -7,3 +7,6 @@ const router = express.Router()
 router.use(protect)
 
 router.post('/start', startInterview)
+router.post('/submit', submitAnswer)
+router.get('/:id', getInterview)
+router.get('/', getInterviews)
