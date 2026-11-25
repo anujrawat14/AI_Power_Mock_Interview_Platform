@@ -342,4 +342,175 @@ Created a global Auth Context to manage authentication state across the applicat
 - Used `useMemo` to optimize the context value.
 - Used Next.js router for navigation after authentication.
 
-step 14= intervies schema
+
+## Step 14. Backend – Interview Schema
+
+**File:** `server/src/models/interview.js`
+
+The Interview Schema stores the details of each mock interview conducted by a user, including the interview domain, score, duration, questions answered, conversation messages, feedback, and completion status.
+
+### 1. Message Schema
+
+A separate schema is created to store individual messages exchanged during an interview.
+
+| Field | Description |
+|---|---|
+| `role` | Identifies who sent the message (`ai` or `user`). |
+| `content` | Stores the actual message or question. |
+| `timestamp` | Stores when the message was created. Defaults to the current date and time. |
+
+- `enum: ["ai", "user"]` restricts the role to these two values.
+- `required: true` makes the field mandatory.
+
+### 2. Interview Schema
+
+| Field | Description |
+|---|---|
+| `userId` | References the User document using ObjectId. |
+| `domain` | Stores the interview domain (Python, Java, MERN, etc.). |
+| `score` | Stores the interview score. Default: `0`. |
+| `duration` | Stores interview duration in minutes. Default: `0`. |
+| `questionsAnswered` | Stores the number of questions answered. Default: `0`. |
+| `messages` | Stores all AI and user messages using an array of message documents. |
+| `feedback` | Stores AI-generated interview feedback. Default: empty string. |
+| `isComplete` | Indicates whether the interview is completed. Default: `false`. |
+| `createdAt` | Stores the interview creation date. Default: current date and time. |
+
+### 3. Important Concepts
+
+- **ObjectId:** Stores the unique ID of the user who owns the interview.
+- **ref: "User":** Creates a reference to the User model, allowing user details to be retrieved using `.populate()`.
+- **Nested Schema:** `messages` uses the Message Schema to store multiple conversation messages inside one interview document.
+- **Default Values:** Automatically assign values when fields are not provided.
+- **enum:** Restricts a field to predefined values.
+
+### 4. Model Export
+
+```js
+module.exports = mongoose.model('Interview', interviewSchema)
+```
+
+Creates and exports the Interview model, which is used to perform database operations such as creating, finding, updating, and deleting interview records.
+
+
+
+
+## Step 15. Backend – Interview Controller
+
+**File:** `server/src/controllers/interviewController.js`
+
+The Interview Controller handles the main interview operations. It communicates with the Groq API to generate questions, evaluate answers, calculate scores, and uses the Interview model to store and retrieve interview data.
+
+### 1. Initialize Groq
+
+```js
+const Groq = require("groq-sdk")
+const Interview = require("../models/interview")
+
+const groq = new Groq({
+    apiKey: process.env.Groq_Api_Key
+})
+```
+
+- Imports the Groq SDK and Interview model.
+- Initializes Groq using the API key stored in `.env`.
+
+### 2. System Prompt
+
+**Function:** `systemPrompt(domain)`
+
+- Defines the AI's role as a senior technical interviewer.
+- Sets instructions to ask one technical question at a time.
+- Makes the questions relevant to the selected domain.
+- Uses `.trim()` to remove unnecessary whitespace.
+
+### 3. Start Interview
+
+**Function:** `startInterview(req, res)`
+
+**Purpose:** Starts a new mock interview by generating the first question.
+
+**Flow:**
+1. Receives the interview domain from `req.body`.
+2. Validates whether the domain is provided.
+3. Sends the system prompt and first-question instruction to Groq.
+4. Extracts the first question from the Groq response.
+5. Creates a new Interview document in MongoDB.
+6. Stores the user ID, domain, and first AI question.
+7. Sends the session ID and first question to the frontend.
+
+**Response:**
+```js
+{
+    sessionId: interview.id,
+    question: firstQuestion
+}
+```
+
+### 4. Submit Answer
+
+**Function:** `submitAnswer(req, res)`
+
+**Purpose:** Evaluates the candidate's answer, generates the next question, and completes the interview when the question limit is reached.
+
+**Flow:**
+1. Receives `sessionId`, `answer`, `domain`, and `questionAnswer` from the frontend.
+2. Finds the interview using its session ID and user ID.
+3. Sends the candidate's answer to Groq for evaluation.
+4. Extracts feedback from the Groq response.
+5. Stores the user's answer and AI feedback in the interview messages.
+
+**If the interview is complete:**
+1. Sends the answer to Groq for scoring.
+2. Extracts the score and restricts it to the 10–100 range.
+3. Updates the interview score and completion status.
+4. Stores final feedback.
+5. Calculates interview duration in minutes.
+6. Saves the updated interview.
+7. Returns feedback, score, and completion status.
+
+**If the interview is not complete:**
+1. Sends the previous answer to Groq.
+2. Generates the next technical question.
+3. Saves the interview.
+4. Returns feedback and the next question to the frontend.
+
+### 5. Get All Completed Interviews
+
+**Function:** `getInterviews(req, res)`
+
+**Purpose:** Retrieves all completed interviews belonging to the logged-in user.
+
+**Flow:**
+1. Finds interviews using `userId` and `isComplete: true`.
+2. Selects the required fields using `.select()`.
+3. Sorts interviews by creation date in descending order.
+4. Uses `.map()` to format the interview data.
+5. Sends the formatted interview list to the frontend using `res.json()`.
+
+### 6. Get Single Interview
+
+**Function:** `getInterview(req, res)`
+
+**Purpose:** Retrieves the details of a particular interview.
+
+**Flow:**
+1. Receives the interview ID from `req.params.id`.
+2. Finds the interview using its ID and logged-in user's ID.
+3. Checks whether the interview exists.
+4. Returns a 404 response if it is not found.
+5. Sends the complete interview details to the frontend.
+
+### 7. Controller Export
+
+```js
+module.exports = {
+    startInterview,
+    submitAnswer,
+    getInterviews,
+    getInterview
+}
+```
+
+Exports all four controller functions so they can be connected to the interview routes.
+
