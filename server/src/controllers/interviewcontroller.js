@@ -216,3 +216,5 @@ const getInterview = async (req, res) => {
         })
     }
 }
+
+module.exports = { startInterview, submitAnswer, getInterviews, getInterview }
