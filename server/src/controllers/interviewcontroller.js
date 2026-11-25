@@ -123,7 +123,7 @@ const submitAnswer = async (req, res) => {
                 temperature: 0.7,
                 max_tokens: 10
             })
-            
+
             const scoreRaw = scoreResponse.choices[0].message.content.trim();
             const score = Math.max(10, Math.min(100, parseInt(scoreRaw) || 75));
 
@@ -138,7 +138,28 @@ const submitAnswer = async (req, res) => {
                 feedback, score, isComplete: true, message: "Interview complete,final feedback and score provided"
             })
         }
+
         //second question
+
+        const nextQuestionResponse = await groq.chat.completions.create({
+            model: "openai/gpt-oss-120b",
+            messages: [
+                {
+                    role: "user",
+                    content: `You are an expert ${domain} interviewer. Generate the NEXT interview question based on the previous answer.
+                        The question should:
+                        - Be different from typical generic interview questions
+                        - Build on topics relevant to ${domain}
+                        -Be open-ended and professional
+                        - Test deeper understanding of the domain
+
+                        Previous answer context: "${answer.substring(0, 100)}..."
+
+                        Return ONLY the new question, nothing else.`
+                }
+            ],
+            temperature: 0.7
+        })
 
     } catch (error) {
         console.error("Error submitting answer :", error);
