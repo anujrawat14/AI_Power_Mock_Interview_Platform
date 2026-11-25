@@ -15,11 +15,11 @@ const interviewSchema = new mongoose.Schema({
     score: { type: Number, default: 0 },
     duration: { type: Number, default: 0 }, // minutes
     questionsAnswered: { type: Number, default: 0 },
-    messages: [MessageSchema],
+    messages: [messageSchema],
     feedback: { type: String, default: "" },
     isComplete: { type: Boolean, default: false },
     createdAt: { type: Date, default: Date.now },
-    
+
 })
 
 module.exports = mongoose.model('Interview', interviewSchema)

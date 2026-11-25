@@ -1,5 +1,9 @@
 
 const User = require('../models/user')
+const jwt = require("jsonwebtoken")
+
+const signToken = (userId) =>
+    jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
 const register = async (req, res) => {
     try {
@@ -20,6 +24,7 @@ const register = async (req, res) => {
         }
 
         const user = new User({ userName, email, password })
+        const token = signToken(user._id.toString())
         await user.save()
 
         res.status(201).json({
@@ -70,7 +75,8 @@ const login = async (req, res) => {
                 id: user._id,
                 userName: user.userName,
                 email: user.email
-            }
+            },
+            token: signToken(user._id).toString()
         })
 
     } catch (error) {

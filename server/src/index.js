@@ -1,23 +1,33 @@
 
 const express = require('express')
-const mongoose = require('mongoose')
 const cors = require('cors')
 const connectDB = require('./config/db')
-const authRoutes = require("./routes/auth")
-const interviewRoutes = require('./routes/interview')
-
 
 require('dotenv').config()
 
+const authRoutes = require("./routes/auth")
+const interviewRoutes = require('./routes/interview')
 
+// Connect MongoDB
 connectDB()
+
 const app = express()
 
-app.use('/auth', authRoutes)
+app.use(
+    cors({
+        origin: "*"
+    })
+)
+
+
 // middleware
-app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
+
+
+//Routes
+app.use('/api/auth', authRoutes)
+app.use('/api/interviews', interviewRoutes)
 
 
 const PORT = process.env.PORT
