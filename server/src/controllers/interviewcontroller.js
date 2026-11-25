@@ -158,7 +158,8 @@ const submitAnswer = async (req, res) => {
                         Return ONLY the new question, nothing else.`
                 }
             ],
-            temperature: 0.7
+            temperature: 0.7,
+            max_tokens: 150
         })
 
     } catch (error) {
