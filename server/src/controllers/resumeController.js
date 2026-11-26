@@ -42,16 +42,17 @@ const analyzeResume = async (req, res) => {
 
         let resumeText
 
+        //pdf type
         if (req.file.mimetype === "application/pdf") {
             const parsed = await extractTextFromPdf(req.file.buffer)
             resumeText = parsed || "No text extracted from pdf"
         }
         else {
-            //if file format is word or text
+            //if file format is word or text other than pdf
             resumeText = req.file.buffer.toString("utf-8")
         }
 
-        if (!resumeText || resumeText.trim().length() < 50) {
+        if (!resumeText || resumeText.trim().length < 50) {
             return res.status(404).json({ message: "Failed to extract text from resume" })
         }
 
@@ -107,6 +108,8 @@ const analyzeResume = async (req, res) => {
         const raw = response.choices[0].message.content || {}
 
         let analysis
+
+        //convert ai response to json
         try {
             const jsonMatch = raw.match(/\{[\s\S]*\}/)
             analysis = jsonMatch ? JSON.parse(jsonMatch[0]) : null
@@ -114,6 +117,7 @@ const analyzeResume = async (req, res) => {
             return res.status(500).json({ message: "Failed to parse analysis result", err: error });
         }
 
+        //it takes only the domain that are given in DOMAINS list
         const validDomains = DOMAINS
 
         if (analysis && analysis.recommendedDomains) {
