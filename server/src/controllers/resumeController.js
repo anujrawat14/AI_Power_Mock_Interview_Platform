@@ -91,7 +91,28 @@ const analyzeResume = async (req, res) => {
                         - domain label must exactly match one from the available domains list
                         - confidence scores should be realistic and different for each domain
         `.trim();
-        
+
+        const response = Groq.chat.completions.create({
+            model: "openai/gpt-oss-120b",
+            message: [
+                {
+                    role: "user",
+                    content: prompt
+                }
+            ],
+            temperature: 0.7,
+            max_tokens: 200
+        })
+
+        const raw = response.choices[0].message.content || {}
+
+        let analysis
+        try {
+            const jsonMatch = raw.match(/\{[\s\S]*\}/)
+            analysis = jsonMatch ? JSON.parse(jsonMatch[0]) : null
+        } catch (error) {
+            return res.status(500).json({ error: "Failed to parse analysis result" });
+        }
 
     } catch (error) {
         res.status(500).json({
