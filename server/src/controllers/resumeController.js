@@ -7,9 +7,16 @@ const Groq = new groq(
     }
 )
 
-const Domains = {
-    
-}
+const DOMAINS = [
+    "JavaScript/Node.js",
+    "React",
+    "Python",
+    "Data Science",
+    "DevOps",
+    "System Design",
+    "Database Design",
+    "General",
+];
 
 async function extractTextFromPdf(buffer) {
     const uint8Array = new uint8Array(buffer)
