@@ -111,13 +111,19 @@ const analyzeResume = async (req, res) => {
             const jsonMatch = raw.match(/\{[\s\S]*\}/)
             analysis = jsonMatch ? JSON.parse(jsonMatch[0]) : null
         } catch (error) {
-            return res.status(500).json({ error: "Failed to parse analysis result" });
+            return res.status(500).json({ message: "Failed to parse analysis result", err: error });
         }
 
+        const validDomains = DOMAINS
+
+        if (analysis && analysis.recommendedDomains) {
+            analysis.recommendedDomains = analysis.recommendedDomains.filter(d => validDomains.includes(d.label));
+        }
+        res.json({ analysis })
     } catch (error) {
-        res.status(500).json({
-            message: "server error",
-            err: error
-        })
+        console.error("Error analyzing resume:", error);
+        res.status(500).json({ error: "Internal server error" });
     }
 }
+
+module.exports = { analyzeResume }
