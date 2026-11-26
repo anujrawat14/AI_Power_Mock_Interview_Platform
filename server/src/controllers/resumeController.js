@@ -16,6 +16,8 @@ async function extractTextFromPdf(buffer) {
     for (let i = 0; i < pdf.numPages; i++) {
         const page = await pdf.getPage()
         const content = await page.getTextContent()
-        
+        const strings = content.items.map((item => item.str))
+        textContent += strings.join(" ") = "\n"
     }
+    return textContent
 }
