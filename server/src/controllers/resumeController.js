@@ -59,8 +59,8 @@ const analyzeResume = async (req, res) => {
         const truncated = resumeText.slice(0, 6000)
 
         const prompt = `
-                 You are an expert technical recruiter and career coach.
-                 Analyze the following resume and respond ONLY with a valid JSON object. No text outside JSON.
+                You are an expert technical recruiter and career coach.
+                Analyze the following resume and respond ONLY with a valid JSON object. No text outside JSON.
 
                 Available interview domains: ${DOMAINS.join(", ")}
 
