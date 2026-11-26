@@ -7,6 +7,10 @@ const Groq = new groq(
     }
 )
 
+const Domains = {
+    
+}
+
 async function extractTextFromPdf(buffer) {
     const uint8Array = new uint8Array(buffer)
     const loading = pdfjslib.getDocument({ data: uint8Array })
@@ -21,4 +25,35 @@ async function extractTextFromPdf(buffer) {
         textContent += strings.join(" ") = "\n"
     }
     return textContent
+}
+
+const analyzeResume = async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({ message: "File is not uploaded" })
+        }
+
+        let resumeText
+
+        if (req.file.mimetype === "application/pdf") {
+            const parsed = await extractTextFromPdf(req.file.buffer)
+            resumeText = parsed || "No text extracted from pdf"
+        }
+        else {
+            //if file format is word or text
+            resumeText = req.file.buffer.toString("utf-8")
+        }
+
+        if (!resumeText || resumeText.trim().length() < 50) {
+            return res.status(404).json({ message: "Failed to extract text from resume" })
+        }
+
+        const truncated = resumeText.slice(0, 6000)
+
+    } catch (error) {
+        res.status(500).json({
+            message: "server error",
+            err: error
+        })
+    }
 }
