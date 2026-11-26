@@ -57,6 +57,42 @@ const analyzeResume = async (req, res) => {
 
         const truncated = resumeText.slice(0, 6000)
 
+        const prompt = `
+                 You are an expert technical recruiter and career coach.
+                 Analyze the following resume and respond ONLY with a valid JSON object. No text outside JSON.
+
+                Available interview domains: ${DOMAINS.join(", ")}
+
+                Resume text:
+                """
+                ${truncated}
+                """
+
+                Respond with this exact JSON structure:
+                {
+                "summary": "2-3 sentence professional summary of the candidate",
+                "experienceLevel": "Junior" | "Mid" | "Senior",
+                "skillsDetected": ["skill1", "skill2", "skill3", ...],
+                "strengths": ["strength1", "strength2", "strength3"],
+                "recommendedDomains": [
+                    {
+                "label": "exact domain name from the available list",
+                "reason": "one sentence why this domain fits them",
+                    confidence": 85
+                }
+                ]
+            }
+
+                        Rules:
+                        - experienceLevel must be exactly "Junior", "Mid", or "Senior"
+                        - skillsDetected: list up to 12 actual skills found in the resume
+                        - strengths: list 3 specific professional strengths
+                        - recommendedDomains: recommend 3 domains ordered by best fit, confidence is 0-100
+                        - domain label must exactly match one from the available domains list
+                        - confidence scores should be realistic and different for each domain
+        `.trim();
+        
+
     } catch (error) {
         res.status(500).json({
             message: "server error",
