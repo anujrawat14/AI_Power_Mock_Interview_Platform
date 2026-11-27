@@ -7,6 +7,7 @@ require('dotenv').config()
 
 const authRoutes = require("./routes/auth")
 const interviewRoutes = require('./routes/interview')
+const resumeRoutes = require("./routes/resume")
 
 // Connect MongoDB
 connectDB()
@@ -19,7 +20,6 @@ app.use(
     })
 )
 
-
 // middleware
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
@@ -28,6 +28,7 @@ app.use(express.urlencoded({ extended: true }))
 //Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/interviews', interviewRoutes)
+app.use('/api/resume', resumeRoutes)
 
 
 const PORT = process.env.PORT
