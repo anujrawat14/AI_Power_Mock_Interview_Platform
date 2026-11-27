@@ -514,3 +514,120 @@ module.exports = {
 Exports all four controller functions so they can be connected to the interview routes.
 
 
+## Step 16. Resume Analysis Controller
+
+**File:** `src/controllers/resumeController.js`
+
+### 1. Groq Initialization
+- Import and initialize the Groq SDK using the API key stored in `.env`.
+- Used to analyze the extracted resume text using an AI model.
+
+### 2. Available Domains
+- Create a `DOMAINS` array containing predefined interview domains:
+  - JavaScript/Node.js
+  - React
+  - Python
+  - Data Science
+  - DevOps
+  - System Design
+  - Database Design
+  - General
+
+### 3. PDF Text Extraction – `extractTextFromPdf()`
+- Accepts the uploaded PDF buffer.
+- Uses PDF.js to load and read the PDF.
+- Iterates through every page.
+- Extracts text from each page and combines it into one string.
+- Returns the extracted resume text.
+
+### 4. Resume Upload Validation – `analyzeResume()`
+- Checks whether a file has been uploaded using `req.file`.
+- Returns a 400 response if no file is provided.
+- Checks the uploaded file's MIME type.
+- Extracts text using PDF.js for PDF files.
+- Reads the buffer as UTF-8 for plain text files.
+- Checks whether at least 50 characters of text were extracted.
+- Returns an error if extraction fails.
+
+### 5. Resume Text Processing
+- Uses `.slice(0, 6000)` to limit the resume text to 6000 characters.
+- Creates an AI prompt containing the resume text and available interview domains.
+
+### 6. AI Resume Analysis
+- Sends the prompt to Groq using `chat.completions.create()`.
+- Requests a JSON response containing:
+  - Professional summary
+  - Experience level
+  - Skills detected
+  - Professional strengths
+  - Recommended interview domains
+  - Confidence scores
+
+### 7. Parse and Validate AI Response
+- Extracts the JSON object from the AI response.
+- Uses `JSON.parse()` to convert JSON text into a JavaScript object.
+- Filters recommended domains to keep only valid domains from the `DOMAINS` array.
+- Handles parsing and server errors.
+
+### 8. Send Response
+- Sends the final analysis to the frontend using `res.json({ analysis })`.
+
+### 9. Export Controller
+- Exports `analyzeResume` using `module.exports`.
+- Used by the resume routes to handle resume analysis requests.
+
+
+## Step 17. Resume Routes & Multer Setup
+
+**File:** `src/routes/resume.js`
+
+### 1. Import Dependencies
+- Import Express to create API routes.
+- Import Multer to handle file uploads.
+- Import `analyzeResume` from `resumeController`.
+- Import `authMiddleware` to protect the resume analysis route.
+
+### 2. Create Router
+- Use `express.Router()` to create a separate router for resume-related APIs.
+
+### 3. Configure Multer
+- Use `multer.memoryStorage()` to temporarily store uploaded files in RAM.
+- Set the maximum file size to 5 MB using `limits`.
+- Configure `fileFilter` to allow only these file types:
+  - PDF
+  - TXT
+  - DOC
+  - DOCX
+
+### 4. File Validation
+- Check the uploaded file's MIME type using `file.mimetype`.
+- Use `allowedTypes.includes()` to check whether the file type is supported.
+- `cb(null, true)` accepts the file.
+- `cb(new Error("Invalid file type"), false)` rejects unsupported files.
+
+### 5. Resume Analysis Route
+
+**Endpoint:** `POST /api/resume/analyze`
+
+```js
+route.post(
+    "/analyze",
+    authMiddleware,
+    upload.single("resume"),
+    analyzeResume
+)
+```
+
+Request flow:
+1. `authMiddleware` verifies the user's JWT token.
+2. `upload.single("resume")` accepts one uploaded file.
+3. Multer makes the uploaded file available through `req.file`.
+4. `analyzeResume` extracts and analyzes the resume.
+
+### 6. Export Router
+- Export the router using `module.exports = route`.
+- Import and mount it in `index.js` using:
+
+```js
+app.use('/api/resume', resumeRoutes)
+```
