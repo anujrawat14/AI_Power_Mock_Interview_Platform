@@ -25,3 +25,5 @@ const upload = multer({
 })
 
 route.post("/analyze", authMiddleware, upload.single("resume"), analyzeResume)
+
+module.exports=route
