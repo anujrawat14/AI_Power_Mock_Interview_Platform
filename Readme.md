@@ -618,6 +618,7 @@ route.post(
 )
 ```
 
+
 Request flow:
 1. `authMiddleware` verifies the user's JWT token.
 2. `upload.single("resume")` accepts one uploaded file.
