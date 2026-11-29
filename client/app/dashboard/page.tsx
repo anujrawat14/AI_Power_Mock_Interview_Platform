@@ -448,7 +448,7 @@ const page = () => {
     const [hoveredDomain, setHoveredDomain] = useState<string | null>(null);
 
     const [filterDomain, setFilterDomain] = useState<String>("All");
-    
+
     const [activeTab, setActiveTab] = useState<"history" | "resume">("history");
 
     useEffect(() => {
@@ -491,15 +491,20 @@ const page = () => {
             interviews.reduce((s, i) => s + i.score, 0) / interviews.length,
         )
         : null;
+
     const totalMinutes = interviews.reduce((s, i) => s + i.duration, 0);
+
     const bestScore = interviews.length
         ? Math.max(...interviews.map((i) => i.score))
         : null;
+
     const recentScores = [...interviews].slice(-6).map((i) => i.score);
+
     const uniqueDomains = [
         "All",
         ...Array.from(new Set(interviews.map((i) => i.topic))),
     ];
+    
     const filtered =
         filterDomain === "All"
             ? interviews
