@@ -91,7 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         try {
             const { data } = await axiosInstance.post("/api/auth/register", {
-                name,
+                userName: name,
                 email,
                 password
             });
