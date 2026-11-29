@@ -1,17 +1,37 @@
-import Navbar from "@/components/Navbar";
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+import { AuthProvider } from "@/context/Authcontext";
+import Navbar from "@/components/Navbar";
 
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "AI Assistant",
+  description: "An AI assistant for learning and practicing various domains.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={cn("font-sans antialiased", "font-sans", geist.variable)}>
-      <body className="min-h-screen flex flex-col">
-        <Navbar/>
+    <html lang="en" className={`font-sans antialiased`}>
+      <body>
+        <AuthProvider>
+          <Navbar />
           {children}
+        </AuthProvider>
       </body>
     </html>
   );
