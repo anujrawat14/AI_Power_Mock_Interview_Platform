@@ -1,19 +1,26 @@
 "use client";
+
+// console.log("Signup button clicked");
+
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-// import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link";
 import React, { useState } from "react";
 
 const page = () => {
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
   });
-  const { register, isLoading } = useState(false)
+
+  const { register, isLoading } = useAuth()
+
   const [error, setError] = useState("");
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
@@ -23,6 +30,7 @@ const page = () => {
     e.preventDefault();
 
     setError("");
+
     try {
       await register(formData.name, formData.email, formData.password);
     } catch (error) {
