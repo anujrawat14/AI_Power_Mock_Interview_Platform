@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-// import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link";
 import React, { useState } from "react";
 
@@ -11,7 +11,7 @@ const page = () => {
         email: "",
         password: "",
     });
-    const { login, isLoading } = useState(false)
+    const { login, isLoading } = useAuth()
     const [error, setError] = useState("");
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
