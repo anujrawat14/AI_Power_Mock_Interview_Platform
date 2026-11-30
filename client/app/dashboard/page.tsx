@@ -290,20 +290,190 @@ const Page = () => {
                                 {
                                     dataLoading ? (
                                         <div>
-
+                                            {
+                                                [1, 2, 3].map((i) => (
+                                                    <Card key={i}
+                                                        className="p-5 border border-border/50">
+                                                        <div className="w-10 h-10 rounded-xl bg-muted flex-shrink-0">
+                                                            <div className="flex-1 space-y-2">
+                                                                <div className="h-4 bg-muted rounded w-1/3" />
+                                                                <div className="h-3 bg-muted rounded w-1/2" />
+                                                            </div>
+                                                            <div className="w-16 h-8 bg-muted rounded-full" />
+                                                        </div>
+                                                    </Card>
+                                                ))}
                                         </div>
+                                    ) : filtered.length === 0 && interviews.length === 0 ? (
+                                        <Card className="p-12 text-center border-2 border-dashed border-border">
+                                            <div className="text-5xl mb-4">📝</div>
+                                            <h3 className="text-lg font-bold text-foreground mb-2">
+                                                No sessions yet
+                                            </h3>
+                                            <p className="text-sm text-muted-foreground mb-5 max-w-xs mx-auto">
+                                                Start a practice interview or upload your resume for
+                                                personalized domain suggestions.
+                                            </p>
+                                            <div className="flex flex-col sm:flex-row gap-2 justify-center" >
+                                                <Button
+                                                    onClick={() => setShowDomainSelector(true)}
+                                                    className="bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white rounded-full px-5 text-sm"
+                                                >
+                                                    ⚡ Start Interview
+                                                </Button>
+                                                <Button
+                                                    variant="outline"
+                                                    onClick={() => setActiveTab("resume")}
+                                                    className="rounded-full px-5 text-sm"
+                                                >
+                                                    📄 Analyse Resume
+                                                </Button>
+                                            </div>
+                                        </Card>
+
                                     ) : (
                                         <div>
+                                            {[...filtered].reverse().map((interview) => {
+                                                const meta = INTERVIEW_DOMAINS.find((d) => d.label === interview.topic)
+                                                return (
+                                                    <Card key={interview.id} className="p-5 border border-border/50 hover:border-primary/40 hover:shadow-sm transition-all group"
+                                                    >
+                                                        <div className="flex items-center gap-4">
+                                                            <div className="w-11 h-11 rounded-xl bg-muted/50 border border-border/60 flex items-center justify-center text-xl flex-shrink-0 group-hover:border-primary/30 transition-colors">
+                                                                {meta?.icon || "🎯"}
+                                                            </div>
+                                                            <div className="flex-1 min-w-0">
+                                                                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                                                                    <p className="font-semibold text-foreground text-sm truncate">
+                                                                        {interview.topic}
+                                                                    </p>
+                                                                    <ScoreBadge score={interview.score} />
+                                                                </div>
+                                                                <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-muted-foreground">
+                                                                    <span>
+                                                                        📅{" "}
+                                                                        {new Date(interview.date).toLocaleDateString("en-In", { day: "numeric", year: "numeric", month: "short" })}
+                                                                    </span>
+                                                                    <span>
+                                                                        ⏱ {
+                                                                            interview.duration
+                                                                        }
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                            <div className="hidden md:flex flex-col items-end gap-1 w-28">
+                                                                <p className="text-xs text-muted-foreground">Score
+                                                                </p>
+                                                                <div className="w-full h-1.5 bg-border rounded-full overflow-hidden">
+                                                                    <div
+                                                                        className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
+                                                                        style={{ width: `${interview.score}%` }}
+                                                                    />
+                                                                    <div />
+                                                                </div >
+                                                                <p className="text-xs font-semibold text-foreground">
+                                                                    {interview.score}%
+                                                                </p>
+                                                            </div>
 
+                                                            <div className="flex items-center gap-2 flex-shrink-0">
+                                                                <Button
+                                                                    variant="outline"
+                                                                    size="sm"
+                                                                    className="rounded-full text-xs border-border/60 hidden sm:flex">
+                                                                    Details
+                                                                </Button>
+                                                                <Button
+                                                                    size="sm"
+                                                                    className="rounded-full text-xs bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white"
+                                                                    onClick={() => handleSelectDomain(interview.topic)}>
+                                                                    Retake
+                                                                </Button>
+                                                            </div>
+                                                        </div>
+                                                    </Card>
+                                                )
+                                            })}
                                         </div>
-                                    )
-                                }
+                                    )}
                             </div>
                         )}
+
+                    {
+                        activeTab === "resume" && (
+                            <div>
+                                Resume
+                            </div>
+                        )
+                    }
+
                 </section>
-
-
             </div>
+
+            {
+                ShowDomainSelector && (
+                    <div
+                        className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+                        onClick={(e) => { if (e.target === e.currentTarget) setShowDomainSelector(false) }}>
+                        <Card className="w-full max-w-xl p-6 border border-border shadow-2xl">
+                            <div className="flex items-start justify-between mb-6">
+                                <div>
+                                    <h2 className="text-xl font-black text-foreground mb-1">
+                                        Pick a Domain
+                                    </h2>
+                                    <p className="text-sm text-muted-foreground">
+                                        choose what you want to practice today
+                                    </p>
+                                </div>
+                                <button
+                                    className="w-8 h-8 rounded-full bg-muted hover:bg-muted/80 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors text-sm"
+                                    onClick={() => setShowDomainSelector(false)}>
+                                    X
+                                </button>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                                {INTERVIEW_DOMAINS.map((domain) => (
+                                    <button
+                                        key={domain.label}
+                                        onMouseEnter={() => setHoveredDomain(domain.label)}
+                                        onMouseLeave={() => setHoveredDomain(null)}
+                                        onClick={() => { setShowDomainSelector(false); handleSelectDomain(domain.label) }}
+                                        className={`flex items-center gap-3 p-3.5 rounded-xl border text-left transition-all duration-150 ${hoveredDomain === domain.label
+                                            ? "border-primary bg-primary/5 shadow-sm"
+                                            : "border-border/60 hover:border-primary/40"
+                                            }`}>
+                                        <span className="text-2xl flex-shrink-0">{domain.icon}</span>
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-semibold text-foreground truncate">
+                                                {domain.label}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground truncate">
+                                                {domain.desc}
+                                            </p>
+                                        </div>
+                                        <span
+                                            className={`ml-auto text-primary transition-opacity text-xs ${hoveredDomain === domain.label ? "opacity-100" : "opacity-0"}`}
+                                        >
+                                            →
+                                        </span>
+                                    </button>
+                                ))}
+                            </div>
+
+                            <Button
+                                variant="ghost"
+                                className="w-full rounded-xl text-muted-foreground hover:text-foreground text-sm"
+                                onClick={() => setShowDomainSelector(false)}
+                            >
+                                Cancel
+                            </Button>
+
+                        </Card>
+                    </div>
+                )
+            }
+
         </div>
     )
 };
