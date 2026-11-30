@@ -1,4 +1,4 @@
-import { AuthContext } from "@/context/Authcontext";
+import { AuthContext } from "../context/Authcontext";
 import React from "react";
 
 
