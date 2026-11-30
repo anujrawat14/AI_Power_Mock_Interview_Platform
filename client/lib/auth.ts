@@ -5,7 +5,7 @@ const USER_KEY = "user"
 export interface storedUser {
     id: string,
     email: string,
-    name: string,
+    userName: string,
     createdAt: string
 }
 
