@@ -277,20 +277,29 @@ const Page = () => {
                                                 <button key={d}
                                                     onClick={() => setFilterDomain(d)}
                                                     className={`text-xs px-3 py-1.5 rounded-full border font-medium transition-all ${filterDomain === d
-                                                            ? "bg-primary text-primary-foreground border-primary"
-                                                            : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                                                        ? "bg-primary text-primary-foreground border-primary"
+                                                        : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
                                                         }`}
                                                 >
-
-
+                                                    {d}
                                                 </button>
                                             ))}
                                         </div>
                                     )}
                                 </div>
+                                {
+                                    dataLoading ? (
+                                        <div>
+
+                                        </div>
+                                    ) : (
+                                        <div>
+
+                                        </div>
+                                    )
+                                }
                             </div>
-                        )
-                    }
+                        )}
                 </section>
 
 
