@@ -222,7 +222,31 @@ const Page = () => {
                         </Card>
                     ))}
                 </section>
-
+                {
+                    recentScores.length >= 2 && (
+                        <Card className="p-5 border border-border/50">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <p className="text-sm font-semibold text-foreground mb-0.5">
+                                        Score Trend
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">
+                                        Last {recentScores.length} sessions
+                                    </p>
+                                </div>
+                                <div className="flex items-end gap-3">
+                                    <MiniSparkLine scores={recentScores} />
+                                    <div className="text-right">
+                                        <p className="text-xs text-muted-foreground">Latest</p>
+                                        <p className="text-sm font-bold text-primary">
+                                            {recentScores[recentScores.length - 1]}%
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </Card>
+                    )
+                }
             </div>
         </div>
     )
@@ -243,43 +267,43 @@ const Page = () => {
 //         </span>
 //     );
 // }
-// function MiniSparkline({ scores }: { scores: number[] }) {
-//     if (scores.length < 2) return null;
-//     const max = Math.max(...scores, 100);
-//     const min = Math.min(...scores, 0);
-//     const range = max - min || 1;
-//     const w = 80,
-//         h = 28;
-//     const pts = scores
-//         .map(
-//             (s, i) =>
-//                 `${(i / (scores.length - 1)) * w},${h - ((s - min) / range) * h}`,
-//         )
-//         .join(" ");
-//     return (
-//         <svg
-//             width={w}
-//             height={h}
-//             viewBox={`0 0 ${w} ${h}`}
-//             className="overflow-visible"
-//         >
-//             <polyline
-//                 points={pts}
-//                 fill="none"
-//                 stroke="currentColor"
-//                 strokeWidth="2"
-//                 className="text-primary"
-//                 strokeLinecap="round"
-//                 strokeLinejoin="round"
-//             />
-//             {scores.map((s, i) => {
-//                 const x = (i / (scores.length - 1)) * w;
-//                 const y = h - ((s - min) / range) * h;
-//                 return (
-//                     <circle key={i} cx={x} cy={y} r="2.5" className="fill-primary" />
-//                 );
-//             })}
-//         </svg>
-//     );
-// }
+function MiniSparkLine({ scores }: { scores: number[] }) {
+    if (scores.length < 2) return null;
+    const max = Math.max(...scores, 100);
+    const min = Math.min(...scores, 0);
+    const range = max - min || 1;
+    const w = 80,
+        h = 28;
+    const pts = scores
+        .map(
+            (s, i) =>
+                `${(i / (scores.length - 1)) * w},${h - ((s - min) / range) * h}`,
+        )
+        .join(" ");
+    return (
+        <svg
+            width={w}
+            height={h}
+            viewBox={`0 0 ${w} ${h}`}
+            className="overflow-visible"
+        >
+            <polyline
+                points={pts}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="text-primary"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            {scores.map((s, i) => {
+                const x = (i / (scores.length - 1)) * w;
+                const y = h - ((s - min) / range) * h;
+                return (
+                    <circle key={i} cx={x} cy={y} r="2.5" className="fill-primary" />
+                );
+            })}
+        </svg>
+    );
+}
 export default Page;
