@@ -28,7 +28,7 @@ interface AuthContextType {
     isLoading: boolean;
     isLoggedIn: boolean;
     login: (email: string, password: string) => Promise<void>;
-    register: (name: string, email: string, password: string) => Promise<void>;
+    register: (userName: string, email: string, password: string) => Promise<void>;
     logout: () => void;
     refreshUser: () => Promise<void>;
 }
@@ -83,7 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // Register
     const register = useCallback(async (
-        name: string,
+        userName: string,
         email: string,
         password: string
     ) => {
@@ -91,7 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         try {
             const { data } = await axiosInstance.post("/api/auth/register", {
-                userName: name,
+                userName: userName,
                 email,
                 password
             });
