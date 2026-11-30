@@ -858,7 +858,9 @@ const page = () => {
     //         )}
     //     </div>
     // );
+
     return (
+
         <div className="min-h-screen bg-background">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-8">
 
@@ -882,11 +884,73 @@ const page = () => {
                         ⚡ New Interview
                     </Button>
                 </section>
+
                 <section className="grid grid-cols-2
                  lg:grid-cols-4 gap-4">
-
-
+                    {
+                        [
+                            {
+                                label: "Total Sessions",
+                                value: interviews.length.toString(),
+                                sub: `${interviews.length} session${interviews.length !== 1 ? "s" : ""}`,
+                                icon: "📋",
+                            },
+                            {
+                                label: "Average Score",
+                                value: avgScore !== null ? `${avgScore}%` : "—",
+                                sub:
+                                    avgScore !== null
+                                        ? avgScore >= 80
+                                            ? "Excellent 🔥"
+                                            : avgScore >= 60
+                                                ? "Good 👍"
+                                                : "Keep going 💪"
+                                        : "No data yet",
+                                icon: "📊",
+                                accent: true,
+                            },
+                            {
+                                label: "Best Score",
+                                value: bestScore !== null ? `${bestScore}%` : "—",
+                                sub: bestScore !== null ? "Personal best" : "No data yet",
+                                icon: "🏆",
+                            },
+                            {
+                                label: "Practice Time",
+                                value:
+                                    totalMinutes >= 60
+                                        ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`
+                                        : `${totalMinutes}m`,
+                                sub: "Total invested",
+                                icon: "⏱",
+                            },
+                        ].map((stat, i) => (
+                            <Card key={i}
+                                // as any used to check whether property exist 
+                                className={`p-5 border ${(stat as any).accent
+                                    ? "border-primary/30 bg-primary/[0.03]"
+                                    : "border-border/50"
+                                    } hover:border-primary/40 transition-colors`}>
+                                <div className="flex items-start justify-between mb-3">
+                                    <p className="text-xs text-muted-foreground font-medium">
+                                        {stat.label}
+                                    </p>
+                                    <span className="text-lg">{stat.icon} </span>
+                                </div>
+                                <p className={`text-2xl font-black mb-0.5 ${(stat as any).accent
+                                    ? "bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"
+                                    : "text-foreground"
+                                    }`}
+                                >
+                                    {stat.value}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                    {stat.sub}
+                                </p>
+                            </Card>
+                        ))}
                 </section>
+                
             </div>
         </div>
     )
