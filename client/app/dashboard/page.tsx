@@ -15,7 +15,7 @@ interface Interview {
     topic: string;
 }
 
-interface stat {
+interface Stat {
     label: string;
     value: string | number;
     sub: string;
