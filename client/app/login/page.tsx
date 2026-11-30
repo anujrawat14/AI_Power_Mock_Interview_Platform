@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link";
 import React, { useState } from "react";
 
-const page = () => {
+const Page = () => {
     const [formData, setFormData] = useState({
         email: "",
         password: "",
@@ -122,4 +122,4 @@ const page = () => {
     );
 };
 
-export default page;
+export default Page;
