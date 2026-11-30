@@ -245,8 +245,55 @@ const Page = () => {
                                 </div>
                             </div>
                         </Card>
-                    )
-                }
+                    )}
+                <section>
+                    <div className="flex items-center gap-1 mb-6 border-b border-border/50">
+                        {
+                            (["history", "resume"] as const).map((tab) => (
+                                <button key={tab}
+                                    onClick={() => setActiveTab(tab)}
+                                    className={`px-4 py-2.5 text-sm font-semibold border-b-2 -mb-px transition-all ${activeTab === tab
+                                        ? "border-primary text-primary"
+                                        : "border-transparent text-muted-foreground hover:text-foreground"
+                                        }`}
+                                >
+                                    {tab === "history"
+                                        ? "📋 Interview History"
+                                        : "📄 Resume Analysis"}
+                                </button>
+                            ))
+                        }
+                    </div>
+                    {
+                        activeTab === "history" && (
+                            <div>
+                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                                    <p className="text-sm text-muted-foreground">
+                                        Your Recent practice sessions
+                                    </p>
+                                    {uniqueDomains.length > 1 && (
+                                        <div className="flex flex-wrap gap-2">
+                                            {uniqueDomains.map((d) => (
+                                                <button key={d}
+                                                    onClick={() => setFilterDomain(d)}
+                                                    className={`text-xs px-3 py-1.5 rounded-full border font-medium transition-all ${filterDomain === d
+                                                            ? "bg-primary text-primary-foreground border-primary"
+                                                            : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                                                        }`}
+                                                >
+
+
+                                                </button>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        )
+                    }
+                </section>
+
+
             </div>
         </div>
     )
