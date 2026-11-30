@@ -15,9 +15,11 @@ interface Interview {
     topic: string;
 }
 
-interface Stat {
-    title: string;
+interface stat {
+    label: string;
     value: string | number;
+    sub: string;
+    icon: string;
     accent?: boolean;
 }
 
