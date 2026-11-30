@@ -15,6 +15,12 @@ interface Interview {
     topic: string;
 }
 
+interface Stat {
+    title: string;
+    value: string | number;
+    accent?: boolean;
+}
+
 interface ResumeAnalysis {
     summary: string;
     strengths: string[];
@@ -950,7 +956,7 @@ const page = () => {
                             </Card>
                         ))}
                 </section>
-                
+
             </div>
         </div>
     )
