@@ -478,21 +478,21 @@ const Page = () => {
     )
 };
 
-// function ScoreBadge({ score }: { score: number }) {
-//     const color =
-//         score >= 80
-//             ? "bg-green-500/10 text-green-600 border-green-500/20 dark:text-green-400"
-//             : score >= 60
-//                 ? "bg-blue-500/10 text-blue-600 border-blue-500/20 dark:text-blue-400"
-//                 : "bg-orange-500/10 text-orange-600 border-orange-500/20 dark:text-orange-400";
-//     return (
-//         <span
-//             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-bold ${color}`}
-//         >
-//             {score >= 80 ? "🟢" : score >= 60 ? "🔵" : "🟠"} {score}%
-//         </span>
-//     );
-// }
+function ScoreBadge({ score }: { score: number }) {
+    const color =
+        score >= 80
+            ? "bg-green-500/10 text-green-600 border-green-500/20 dark:text-green-400"
+            : score >= 60
+                ? "bg-blue-500/10 text-blue-600 border-blue-500/20 dark:text-blue-400"
+                : "bg-orange-500/10 text-orange-600 border-orange-500/20 dark:text-orange-400";
+    return (
+        <span
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-bold ${color}`}
+        >
+            {score >= 80 ? "🟢" : score >= 60 ? "🔵" : "🟠"} {score}%
+        </span>
+    );
+}
 function MiniSparkLine({ scores }: { scores: number[] }) {
     if (scores.length < 2) return null;
     const max = Math.max(...scores, 100);
