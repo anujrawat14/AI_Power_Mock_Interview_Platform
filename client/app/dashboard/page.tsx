@@ -445,12 +445,12 @@ const INTERVIEW_DOMAINS = [
 //         </Card>
 //     );
 // }
-const page = () => {
+const Page = () => {
 
     const router = useRouter();
     const { isLoggedIn, isLoading: authLoading, user } = useAuth();
 
-    const [interviews, setIntervies] = useState<Interview[]>([]);
+    const [interviews, setInterview] = useState<Interview[]>([]);
 
     const [dataLoading, setDataLoading] = useState(true);
 
@@ -458,7 +458,7 @@ const page = () => {
 
     const [hoveredDomain, setHoveredDomain] = useState<string | null>(null);
 
-    const [filterDomain, setFilterDomain] = useState<String>("All");
+    const [filterDomain, setFilterDomain] = useState<string>("All");
 
     const [activeTab, setActiveTab] = useState<"history" | "resume">("history");
 
@@ -469,19 +469,22 @@ const page = () => {
     }, [isLoggedIn, authLoading, router]);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/immutability
         if (isLoggedIn) fetchInterviews();
     }, [isLoggedIn]);
+
     const fetchInterviews = async () => {
         try {
             setDataLoading(true);
             const { data } = await axiosInstance.get("/api/interviews");
-            setIntervies(data.interviews || []);
+            setInterview(data.interviews || []);
         } catch (error) {
             console.error("Failed to fetch interviews:", error);
         } finally {
             setDataLoading(false);
         }
     };
+
     const handleSelectDomain = (domain: string) => {
         router.push(`/interview?domain=${encodeURIComponent(domain)}`);
     };
@@ -913,6 +916,7 @@ const page = () => {
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-8">
 
                 {/* ── Header ── */}
+
                 <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 
                     <div>
@@ -1024,4 +1028,4 @@ const page = () => {
 //         </svg>
 //     );
 // }
-export default page;
+export default Page;
