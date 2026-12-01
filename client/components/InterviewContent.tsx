@@ -1,0 +1,315 @@
+"use client"
+
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { useAuth } from "@/hooks/useAuth";
+import axiosInstance from "@/lib/axios";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Message } from "radix-ui/form";
+import React, { useCallback, useEffect, useState } from "react";
+
+
+interface Message {
+    //compulsory property
+    id: string,
+    content: string,
+    isUser: boolean,
+    timestamp: Date
+}
+interface InterviewSession {
+    //compulsory property
+    id: string,
+    //optional property
+    score?: number,
+    feedback?: string,
+    isComplete?: boolean
+}
+
+const TOTAL_QUESTIONS = 3;
+
+const domainEmoji: Record<string, string> = {
+    JavaScript: "🟨",
+    "JavaScript/Node.js": "🟨",
+    React: "⚛️",
+    Python: "🐍",
+    "Data Science": "📊",
+    DevOps: "⚙️",
+    "System Design": "🏗️",
+    "Database Design": "🗄️",
+    General: "🎯",
+};
+const InterviewContent = () => {
+
+    const router = useRouter()
+    const { isLoggedIn, isLoading: authLoading } = useAuth()
+    // This hook used to read and update the query string
+    const searchParams = useSearchParams();
+    const domain = searchParams.get("domain") || "General";
+    const [messages, setMessages] = useState<Message[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [sessionId, setSessionId] = useState<string>("");
+    const [interviewScore, setInterviewScore] = useState<number | null>(null);
+    const [isInterviewComplete, setIsInterviewComplete] = useState(false);
+    const [questionsAnswered, setQuestionsAnswered] = useState(0);
+    const [elapsedSeconds, setElapsedSeconds] = useState(0);
+    const [showExitConfirm, setShowExitConfirm] = useState(false);
+    const [sessionStartTime] = useState(() => Date.now());
+
+
+
+    const startInterview = useCallback(async () => {
+        try {
+            setIsLoading(true)
+            const { data } = await axiosInstance.post("/api/interviews/start", { domain })
+
+            if (data) {
+                setSessionId(data.id)
+                setQuestionsAnswered(0)
+                setMessages([
+                    {
+                        id: "1",
+                        content: data.question || "Tell me about yourself",
+                        isUser: false,
+                        timestamp: new Date(),
+                    }
+                ])
+            }
+        } finally {
+            setIsLoading(false)
+        }
+    }, [domain])
+
+    const formatTime = (s: number) =>
+        `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+    const handleSendMessage = async (userMessage: string) => {
+        if (!userMessage.trim() || !sessionId) return;
+        setMessages((prev) => [
+            ...prev,
+            {
+                id: Date.now().toString(),
+                content: userMessage,
+                isUser: true,
+                timestamp: new Date(),
+            },])
+        setIsLoading(true)
+
+        try {
+            const { data } = await axiosInstance.post("/api/interviews/submit-answer", {
+                sessionId,
+                answer: userMessage,
+                domain,
+                questionsAnswered,
+            });
+            if (data) {
+                const newCount = questionsAnswered + 1
+                setQuestionsAnswered(newCount)
+                setMessages((prev) => [
+                    ...prev,
+                    {
+                        id: Date.now().toString(),
+                        content:
+                            data.feedback ||
+                            "Good answer! Your response demonstrates solid understanding",
+                        isUser: false,
+                        timestamp: new Date(),
+                    },]);
+                if (data.isComplete || newCount >= TOTAL_QUESTIONS) {
+                    setInterviewScore(data.score || 75)
+                    setIsInterviewComplete(true)
+                }
+                else if (data.nextQuestion) {
+                    setTimeout(() => {
+                        setMessages((prev) => [
+                            ...prev,
+                            {
+                                id: (Date.now() + 2).toString(),
+                                content: data.nextQuestion,
+                                isUser: false,
+                                timestamp: new Date(),
+                            },]);
+                    }, 500)
+                }
+            }
+        } catch (error) {
+            setMessages((prev) => [
+                ...prev,
+                {
+                    id: (Date.now() + 1).toString(),
+                    content: "Connection error. Please try again",
+                    isUser: false,
+                    timestamp: new Date(),
+                },
+            ]);
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
+    const handleEndInterview = () => router.push("/dashboard")
+
+    useEffect(() => {
+        if (!authLoading && !isLoggedIn) {
+            router.push('/login')
+        }
+    }, [isLoggedIn, authLoading, router])
+
+    useEffect(() => {
+        if (isLoggedIn) startInterview()
+    }, [isLoggedIn, startInterview])
+
+    // Increment elapsed time while the interview is active; stop and clean up on completion or unmount
+    useEffect(() => {
+        if (isInterviewComplete) return;
+        const t = setInterval(() => setElapsedSeconds((s) => s + 1), 1000);
+        return () => clearInterval(t)
+    }, [isInterviewComplete])
+
+
+    if (authLoading) return null;
+    if (!isLoggedIn) return null;
+    if (!isLoggedIn) return null;
+
+    const score = interviewScore ?? 0;
+
+    const scoreLabel =
+        score >= 80
+            ? {
+                text: "Excellent! You're interview-ready 🚀",
+                color: "text-green-600 dark:text-green-400",
+            }
+            : score >= 60
+                ? {
+                    text: "Good effort! A few more sessions will get you there 💪",
+                    color: "text-blue-600 dark:text-blue-400",
+                }
+                : {
+                    text: "Keep practicing! Every session makes you stronger 🌟",
+                    color: "text-orange-600 dark:text-orange-400",
+                };
+
+
+    return (
+        <div className="min-h-screen bg-background flex flex-col">
+            {/* Sticky Header */}
+            <div className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-16 z-30">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3">
+                    <div className="flex items-center justify-between gap-4"></div>
+                    {/* Left: Domain info */}
+                    <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 flex items-center justify-center text-xl flex-shrink-0">
+                            {domainEmoji[domain] || "🎯"}
+                        </div>
+                        <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                                <h1 className="text-base font-bold text-foreground truncate">
+                                    {domain} Interview
+                                </h1>
+                                {!isInterviewComplete && (
+                                    <span className="flex items-center gap-1 text-xs bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20 px-2 py-0.5 rounded-full font-medium flex-shrink-0">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                                        Live
+                                    </span>
+                                )}
+                            </div>
+                            <p className="text-xs text-muted-foreground">
+                                AI Mock Interview Session
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Center: Progress */}
+                    {!isInterviewComplete && (
+                        <div className="hidden sm:flex flex-col items-center gap-1.5">
+                            <ProgressDots
+                                current={questionsAnswered}
+                                total={TOTAL_QUESTIONS}
+                            />
+                            <p className="text-xs text-muted-foreground">
+                                Question {Math.min(questionsAnswered + 1, TOTAL_QUESTIONS)} of{" "}
+                                {TOTAL_QUESTIONS}
+                            </p>
+                        </div>
+                    )}
+
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                        {!isInterviewComplete && (
+                            <div className="hidden sm:flex items-center gap-1.5 bg-muted/50 border border-border/60 px-3 py-1.5 rounded-full">
+                                <span className="text-xs text-muted-foreground">⏱</span>
+                                <span className="text-sm font-mono font-semibold text-foreground tabular-nums"> {formatTime(elapsedSeconds)}</span>
+                            </div>
+                        )}
+                    </div>
+
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                            isInterviewComplete
+                                ? handleEndInterview()
+                                : setShowExitConfirm(true)
+                        }
+                        className="rounded-full text-xs border-border/60 hover:border-destructive/50 hover:text-destructive hover:bg-destructive/5 transition-colors"
+                    >
+                        {isInterviewComplete ? "Go to Dashboard" : "Exit"}
+                    </Button>
+                </div>
+            </div>
+
+            {
+                isInterviewComplete ? (
+                    <div>
+                        <Card>
+                            <div>
+
+                            </div>
+                            <h2>
+                                Interview Complete!
+                            </h2>
+                            <p>Here`show you performed</p>
+                            <SCoreRing score={score} />
+                            <p>{scoreLabel.text}</p>
+                        </Card>
+                        <div>
+                            {[
+                                { label: "Questions", value: questionsAnswered, icon: "❓" },
+                                {
+                                    label: "Domain",
+                                    value: domain.split("/")[0],
+                                    icon: domainEmoji[domain] || "🎯",
+                                },
+                                {
+                                    label: "Duration",
+                                    value: formatTime(elapsedSeconds),
+                                    icon: "⏱",
+                                },
+                            ].map((stat,i)=>(
+                                
+                            )}
+                        </div>
+                    </div>
+                )
+            }
+        </div >
+    )
+}
+
+function ProgressDots({ current, total }: { current: number; total: number }) {
+    return (
+        <div className="flex items-center gap-2">
+            {Array.from({ length: total }).map((_, i) => (
+                <div
+                    key={i}
+                    className={`h-2 rounded-full transition-all duration-500 ${i < current
+                        ? "bg-gradient-to-r from-primary to-accent w-6"
+                        : i === current
+                            ? "bg-primary/40 w-4 animate-pulse"
+                            : "bg-border w-2"
+                        }`}
+                />
+            ))}
+        </div>
+    );
+}
+
+export default InterviewContent
