@@ -327,6 +327,12 @@ const InterviewContent = () => {
                                                         {bar.pct}%
                                                     </span>
                                                 </div>
+                                                <div className="h-1.5 bg-border rounded-full overflow-hidden">
+                                                    <div
+                                                        className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-1000"
+                                                        style={{ width: `${bar.pct}%` }}
+                                                    />
+                                                </div>
                                             </div>
                                         ))
                                     }
