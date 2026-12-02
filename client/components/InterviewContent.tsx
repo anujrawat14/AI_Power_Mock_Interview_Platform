@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Message } from "radix-ui/form";
 import React, { useCallback, useEffect, useState } from "react";
 import ChatContainer from "./chatContainer";
+import InputBox from "./inputBox";
 
 
 interface Message {
@@ -365,11 +366,18 @@ const InterviewContent = () => {
                         </div>
                     ) : (
                         <>
-                            <ChatContainer messages={messages} isLoading={isLoading} />
-
+                            <ChatContainer messages={messages}
+                                isLoading={isLoading} />
+                            <div className="border-t border-border/50 bg-background">
+                                <div className="max-w-4xl mx-auto px-4 pt-2">
+                                    <p className="text-xs text-muted-foreground text-center">
+                                        💡 Tip : Be specific and use example from your experience stronger answers
+                                    </p>
+                                </div>
+                                <InputBox onSend={handleSendMessage} disabled={isLoading} />
+                            </div>
                         </>
-                    )
-            }
+                    )}
         </div >
     )
 }
