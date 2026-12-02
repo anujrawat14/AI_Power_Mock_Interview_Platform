@@ -262,8 +262,7 @@ const InterviewContent = () => {
                         <div className="flex-1 flex items-center justify-center p-4 md:p-8">
                             <div className="w-full max-w-lg space-y-5">
                                 {/* Score card */}
-
-                                <Card>
+                                <Card className="p-8 border border-border/60 text-center">
                                     <h2>
                                         Interview Complete!
                                     </h2>
