@@ -1,17 +1,13 @@
-import React from 'react'
+"use client"
+import InterviewContent from "@/components/InterviewContent";
+import React, { Suspense } from "react";
 
 const Page = () => {
     return (
-        <div>
-            {
-                <div>
-                    {
-                        
-                    }
-                </div>
-            }
-        </div>
-    )
-}
+        <Suspense fallback={<div>is loading..</div>}>
+            <InterviewContent />
+        </Suspense>
+    );
+};
 
-export default Page
+export default Page;
