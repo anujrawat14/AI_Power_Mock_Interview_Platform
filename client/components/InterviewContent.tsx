@@ -260,14 +260,11 @@ const InterviewContent = () => {
                 isInterviewComplete ? (
                     <div>
                         <Card>
-                            <div>
-
-                            </div>
                             <h2>
                                 Interview Complete!
                             </h2>
                             <p>Here`show you performed</p>
-                            <SCoreRing score={score} />
+                            <ScoreRing score={score} />
                             <p>{scoreLabel.text}</p>
                         </Card>
                         <div>
@@ -291,15 +288,107 @@ const InterviewContent = () => {
                                     <p>
                                         {stat.value}
                                     </p>
+                                    <p>
+                                        {stat.label}
+                                    </p>
                                 </Card>
-                            )}
+                            ))}
+                        </div>
+                        <Card>
+                            <p>Performance Breakdown</p>
+                            {
+                                [
+                                    {
+                                        label: "Technical Accuracy",
+                                        pct: Math.min(score + 5, 100)
+                                    },
+                                    {
+                                        label: "Communication Clarity",
+                                        pct: Math.max(score - 8, 0),
+                                    },
+                                    {
+                                        label: "Problem-Solving Approach",
+                                        pct: Math.min(score + 2, 100),
+                                    }
+                                ].map((bar, i) => (
+                                    <div key={i}>
+                                        <div>
+                                            <span>
+                                                {bar.label}
+                                            </span>
+                                            <span>
+                                                {bar.pct}%
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))
+                            }
+                        </Card>
+                        <div>
+                            <Button
+                                onClick={() => {
+                                    setIsInterviewComplete(false);
+                                    setInterviewScore(null);
+                                    setQuestionsAnswered(0);
+                                    setMessages([]);
+                                    setElapsedSeconds(0)
+                                    startInterview()
+                                }}>
+                                Try Again
+                            </Button>
+                            <Button onClick={handleEndInterview}>
+                                DashBoard
+                            </Button>
                         </div>
                     </div>
-                )
-            }
+                )}
         </div >
     )
 }
+
+function ScoreRing({ score }: { score: number }) {
+    const radius = 54;
+    const circumference = 2 * Math.PI * radius;
+    const offset = circumference - (score / 100) * circumference;
+    const color = score >= 80 ? "#22c55e" : score >= 60 ? "#3b82f6" : "#f97316";
+
+    return (
+        <div className="relative w-40 h-40 mx-auto">
+            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                <circle
+                    cx="60"
+                    cy="60"
+                    r={radius}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="8"
+                    className="text-border"
+                />
+                <circle
+                    cx="60"
+                    cy="60"
+                    r={radius}
+                    fill="none"
+                    stroke={color}
+                    strokeWidth="8"
+                    strokeLinecap="round"
+                    strokeDasharray={circumference}
+                    strokeDashoffset={offset}
+                    style={{
+                        transition: "stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)",
+                    }}
+                />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-4xl font-black text-foreground">{score}</span>
+                <span className="text-xs text-muted-foreground font-semibold uppercase tracking-widest">
+                    Score
+                </span>
+            </div>
+        </div>
+    );
+}
+
 
 function ProgressDots({ current, total }: { current: number; total: number }) {
     return (
