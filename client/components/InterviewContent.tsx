@@ -283,8 +283,15 @@ const InterviewContent = () => {
                                     value: formatTime(elapsedSeconds),
                                     icon: "⏱",
                                 },
-                            ].map((stat,i)=>(
-                                
+                            ].map((stat, i) => (
+                                <Card key={i}>
+                                    <div>
+                                        {stat.icon}
+                                    </div>
+                                    <p>
+                                        {stat.value}
+                                    </p>
+                                </Card>
                             )}
                         </div>
                     </div>
