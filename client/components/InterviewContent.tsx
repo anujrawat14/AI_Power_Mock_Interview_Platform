@@ -294,48 +294,47 @@ const InterviewContent = () => {
                                         <Card key={i}
                                             className="p-4 text-center border border-border/50">
                                             <div className="text-lg mb-1">{stat.icon}</div>
-                                            <p>
-                                                {stat.value}
-                                            </p>
-                                            <p>
+                                            <p className="text-xs text-muted-foreground mt-0.5">
                                                 {stat.label}
                                             </p>
                                         </Card>
                                     ))}
                                 </div>
 
+                                {/* Score breakdown */}
+                                <Card className="p-6 border border-border/50">
+                                    <p className="text-sm font-semibold text-foreground mb-4">Performance Breakdown</p>
+                                    {
+                                        [
+                                            {
+                                                label: "Technical Accuracy",
+                                                pct: Math.min(score + 5, 100)
+                                            },
+                                            {
+                                                label: "Communication Clarity",
+                                                pct: Math.max(score - 8, 0),
+                                            },
+                                            {
+                                                label: "Problem-Solving Approach",
+                                                pct: Math.min(score + 2, 100),
+                                            }
+                                        ].map((bar, i) => (
+                                            <div className="mb-3 last:mb-0"
+                                                key={i}>
+                                                <div className="flex justify-between text-xs mb-1">
+                                                    <span className="text-muted-foreground">{bar.label}</span>
+                                                    <span className="font-semibold text-foreground">
+                                                        {bar.pct}%
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        ))
+                                    }
+                                </Card>
+
+
                             </div>
                         </div>
-                        <Card>
-                            <p>Performance Breakdown</p>
-                            {
-                                [
-                                    {
-                                        label: "Technical Accuracy",
-                                        pct: Math.min(score + 5, 100)
-                                    },
-                                    {
-                                        label: "Communication Clarity",
-                                        pct: Math.max(score - 8, 0),
-                                    },
-                                    {
-                                        label: "Problem-Solving Approach",
-                                        pct: Math.min(score + 2, 100),
-                                    }
-                                ].map((bar, i) => (
-                                    <div key={i}>
-                                        <div>
-                                            <span>
-                                                {bar.label}
-                                            </span>
-                                            <span>
-                                                {bar.pct}%
-                                            </span>
-                                        </div>
-                                    </div>
-                                ))
-                            }
-                        </Card>
                         <div>
                             <Button
                                 onClick={() => {
