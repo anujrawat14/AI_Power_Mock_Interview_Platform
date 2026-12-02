@@ -7,6 +7,7 @@ import axiosInstance from "@/lib/axios";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Message } from "radix-ui/form";
 import React, { useCallback, useEffect, useState } from "react";
+import ChatContainer from "./chatContainer";
 
 
 interface Message {
@@ -257,113 +258,118 @@ const InterviewContent = () => {
             </div>
 
             {
-                isInterviewComplete && (
-                    <div className="flex-1 flex items-center justify-center p-4 md:p-8" >
-                        <div className="flex-1 flex items-center justify-center p-4 md:p-8">
-                            <div className="w-full max-w-lg space-y-5">
-                                {/* Score card */}
-                                <Card className="p-8 border border-border/60 text-center">
-                                    <div className="text-3xl mb-3">🎉</div>
-                                    <h2 className="text-2xl font-black text-foreground mb-1">
-                                        Interview Complete!
-                                    </h2>
-                                    <p className="text-sm text-muted-foreground mb-8">Here`show you performed </p>
+                isInterviewComplete ?
+                    (
+                        <div className="flex-1 flex items-center justify-center p-4 md:p-8" >
+                            <div className="flex-1 flex items-center justify-center p-4 md:p-8">
+                                <div className="w-full max-w-lg space-y-5">
+                                    {/* Score card */}
+                                    <Card className="p-8 border border-border/60 text-center">
+                                        <div className="text-3xl mb-3">🎉</div>
+                                        <h2 className="text-2xl font-black text-foreground mb-1">
+                                            Interview Complete!
+                                        </h2>
+                                        <p className="text-sm text-muted-foreground mb-8">Here`show you performed </p>
 
-                                    <ScoreRing score={score} />
+                                        <ScoreRing score={score} />
 
-                                    <p className={`text-sm font-semibold mt-6 ${scoreLabel.color}`}>{scoreLabel.text}  </p>
+                                        <p className={`text-sm font-semibold mt-6 ${scoreLabel.color}`}>{scoreLabel.text}  </p>
 
-                                </Card>
+                                    </Card>
 
-                                {/* Stats row */}
+                                    {/* Stats row */}
 
-                                <div className="grid grid-cols-3 gap-3">
-                                    {[
-                                        { label: "Questions", value: questionsAnswered, icon: "❓" },
-                                        {
-                                            label: "Domain",
-                                            value: domain.split("/")[0],
-                                            icon: domainEmoji[domain] || "🎯",
-                                        },
-                                        {
-                                            label: "Duration",
-                                            value: formatTime(elapsedSeconds),
-                                            icon: "⏱",
-                                        },
-                                    ].map((stat, i) => (
-                                        <Card key={i}
-                                            className="p-4 text-center border border-border/50">
-                                            <div className="text-lg mb-1">{stat.icon}</div>
-                                            <p className="text-xs text-muted-foreground mt-0.5">
-                                                {stat.label}
-                                            </p>
-                                        </Card>
-                                    ))}
-                                </div>
-
-                                {/* Score breakdown */}
-                                <Card className="p-6 border border-border/50">
-                                    <p className="text-sm font-semibold text-foreground mb-4">Performance Breakdown</p>
-                                    {
-                                        [
+                                    <div className="grid grid-cols-3 gap-3">
+                                        {[
+                                            { label: "Questions", value: questionsAnswered, icon: "❓" },
                                             {
-                                                label: "Technical Accuracy",
-                                                pct: Math.min(score + 5, 100)
+                                                label: "Domain",
+                                                value: domain.split("/")[0],
+                                                icon: domainEmoji[domain] || "🎯",
                                             },
                                             {
-                                                label: "Communication Clarity",
-                                                pct: Math.max(score - 8, 0),
+                                                label: "Duration",
+                                                value: formatTime(elapsedSeconds),
+                                                icon: "⏱",
                                             },
-                                            {
-                                                label: "Problem-Solving Approach",
-                                                pct: Math.min(score + 2, 100),
-                                            }
-                                        ].map((bar, i) => (
-                                            <div className="mb-3 last:mb-0"
-                                                key={i}>
-                                                <div className="flex justify-between text-xs mb-1">
-                                                    <span className="text-muted-foreground">{bar.label}</span>
-                                                    <span className="font-semibold text-foreground">
-                                                        {bar.pct}%
-                                                    </span>
-                                                </div>
-                                                <div className="h-1.5 bg-border rounded-full overflow-hidden">
-                                                    <div
-                                                        className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-1000"
-                                                        style={{ width: `${bar.pct}%` }}
-                                                    />
-                                                </div>
-                                            </div>
+                                        ].map((stat, i) => (
+                                            <Card key={i}
+                                                className="p-4 text-center border border-border/50">
+                                                <div className="text-lg mb-1">{stat.icon}</div>
+                                                <p className="text-xs text-muted-foreground mt-0.5">
+                                                    {stat.label}
+                                                </p>
+                                            </Card>
                                         ))}
-                                </Card>
+                                    </div>
 
-                                {/* Actions */}
-                                <div className="grid grid-cols-2 gap-3">
-                                    <Button
-                                        className="rounded-full border-border/60"
-                                        onClick={() => {
-                                            setIsInterviewComplete(false);
-                                            setInterviewScore(null);
-                                            setQuestionsAnswered(0);
-                                            setMessages([]);
-                                            setElapsedSeconds(0)
-                                            startInterview()
-                                        }}>
-                                        🔄  Try Again
-                                    </Button>
-                                    <Button
-                                        className="rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white font-semibold"
-                                        onClick={handleEndInterview}>
-                                        DashBoard →
-                                    </Button>
+                                    {/* Score breakdown */}
+                                    <Card className="p-6 border border-border/50">
+                                        <p className="text-sm font-semibold text-foreground mb-4">Performance Breakdown</p>
+                                        {
+                                            [
+                                                {
+                                                    label: "Technical Accuracy",
+                                                    pct: Math.min(score + 5, 100)
+                                                },
+                                                {
+                                                    label: "Communication Clarity",
+                                                    pct: Math.max(score - 8, 0),
+                                                },
+                                                {
+                                                    label: "Problem-Solving Approach",
+                                                    pct: Math.min(score + 2, 100),
+                                                }
+                                            ].map((bar, i) => (
+                                                <div className="mb-3 last:mb-0"
+                                                    key={i}>
+                                                    <div className="flex justify-between text-xs mb-1">
+                                                        <span className="text-muted-foreground">{bar.label}</span>
+                                                        <span className="font-semibold text-foreground">
+                                                            {bar.pct}%
+                                                        </span>
+                                                    </div>
+                                                    <div className="h-1.5 bg-border rounded-full overflow-hidden">
+                                                        <div
+                                                            className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-1000"
+                                                            style={{ width: `${bar.pct}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            ))}
+                                    </Card>
+
+                                    {/* Actions */}
+                                    <div className="grid grid-cols-2 gap-3">
+                                        <Button
+                                            className="rounded-full border-border/60"
+                                            onClick={() => {
+                                                setIsInterviewComplete(false);
+                                                setInterviewScore(null);
+                                                setQuestionsAnswered(0);
+                                                setMessages([]);
+                                                setElapsedSeconds(0)
+                                                startInterview()
+                                            }}>
+                                            🔄  Try Again
+                                        </Button>
+                                        <Button
+                                            className="rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white font-semibold"
+                                            onClick={handleEndInterview}>
+                                            DashBoard →
+                                        </Button>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
+                    ) : (
+                        <>
+                            <ChatContainer messages={messages} isLoading={isLoading} />
 
-
-                        
-                    </div>
-                )}
+                        </>
+                    )
+            }
         </div >
     )
 }
