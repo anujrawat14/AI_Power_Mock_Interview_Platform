@@ -334,29 +334,34 @@ const InterviewContent = () => {
                                                     />
                                                 </div>
                                             </div>
-                                        ))
-                                    }
+                                        ))}
                                 </Card>
 
-
+                                {/* Actions */}
+                                <div className="grid grid-cols-2 gap-3">
+                                    <Button
+                                        className="rounded-full border-border/60"
+                                        onClick={() => {
+                                            setIsInterviewComplete(false);
+                                            setInterviewScore(null);
+                                            setQuestionsAnswered(0);
+                                            setMessages([]);
+                                            setElapsedSeconds(0)
+                                            startInterview()
+                                        }}>
+                                        🔄  Try Again
+                                    </Button>
+                                    <Button
+                                        className="rounded-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white font-semibold"
+                                        onClick={handleEndInterview}>
+                                        DashBoard →
+                                    </Button>
+                                </div>
                             </div>
                         </div>
-                        <div>
-                            <Button
-                                onClick={() => {
-                                    setIsInterviewComplete(false);
-                                    setInterviewScore(null);
-                                    setQuestionsAnswered(0);
-                                    setMessages([]);
-                                    setElapsedSeconds(0)
-                                    startInterview()
-                                }}>
-                                Try Again
-                            </Button>
-                            <Button onClick={handleEndInterview}>
-                                DashBoard
-                            </Button>
-                        </div>
+
+
+                        
                     </div>
                 )}
         </div >
