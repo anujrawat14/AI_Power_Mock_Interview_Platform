@@ -257,16 +257,24 @@ const InterviewContent = () => {
             </div>
 
             {
-                isInterviewComplete ? (
-                    <div>
-                        <Card>
-                            <h2>
-                                Interview Complete!
-                            </h2>
-                            <p>Here`show you performed</p>
-                            <ScoreRing score={score} />
-                            <p>{scoreLabel.text}</p>
-                        </Card>
+                isInterviewComplete && (
+                    <div className="flex-1 flex items-center justify-center p-4 md:p-8" >
+                        <div className="flex-1 flex items-center justify-center p-4 md:p-8">
+                            <div className="w-full max-w-lg space-y-5">
+                                {/* Score card */}
+
+                                <Card>
+                                    <h2>
+                                        Interview Complete!
+                                    </h2>
+                                    <p>Here`show you performed</p>
+                                    <ScoreRing score={score} />
+                                    <p>{scoreLabel.text}</p>
+                                </Card>
+
+
+                            </div>
+                        </div>
                         <div>
                             {[
                                 { label: "Questions", value: questionsAnswered, icon: "❓" },
