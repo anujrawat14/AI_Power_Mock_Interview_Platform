@@ -263,43 +263,48 @@ const InterviewContent = () => {
                             <div className="w-full max-w-lg space-y-5">
                                 {/* Score card */}
                                 <Card className="p-8 border border-border/60 text-center">
-                                    <h2>
+                                    <div className="text-3xl mb-3">🎉</div>
+                                    <h2 className="text-2xl font-black text-foreground mb-1">
                                         Interview Complete!
                                     </h2>
-                                    <p>Here`show you performed</p>
+                                    <p className="text-sm text-muted-foreground mb-8">Here`show you performed </p>
+
                                     <ScoreRing score={score} />
-                                    <p>{scoreLabel.text}</p>
+
+                                    <p className={`text-sm font-semibold mt-6 ${scoreLabel.color}`}>{scoreLabel.text}  </p>
+
                                 </Card>
 
+                                {/* Stats row */}
+
+                                <div className="grid grid-cols-3 gap-3">
+                                    {[
+                                        { label: "Questions", value: questionsAnswered, icon: "❓" },
+                                        {
+                                            label: "Domain",
+                                            value: domain.split("/")[0],
+                                            icon: domainEmoji[domain] || "🎯",
+                                        },
+                                        {
+                                            label: "Duration",
+                                            value: formatTime(elapsedSeconds),
+                                            icon: "⏱",
+                                        },
+                                    ].map((stat, i) => (
+                                        <Card key={i}
+                                            className="p-4 text-center border border-border/50">
+                                            <div className="text-lg mb-1">{stat.icon}</div>
+                                            <p>
+                                                {stat.value}
+                                            </p>
+                                            <p>
+                                                {stat.label}
+                                            </p>
+                                        </Card>
+                                    ))}
+                                </div>
 
                             </div>
-                        </div>
-                        <div>
-                            {[
-                                { label: "Questions", value: questionsAnswered, icon: "❓" },
-                                {
-                                    label: "Domain",
-                                    value: domain.split("/")[0],
-                                    icon: domainEmoji[domain] || "🎯",
-                                },
-                                {
-                                    label: "Duration",
-                                    value: formatTime(elapsedSeconds),
-                                    icon: "⏱",
-                                },
-                            ].map((stat, i) => (
-                                <Card key={i}>
-                                    <div>
-                                        {stat.icon}
-                                    </div>
-                                    <p>
-                                        {stat.value}
-                                    </p>
-                                    <p>
-                                        {stat.label}
-                                    </p>
-                                </Card>
-                            ))}
                         </div>
                         <Card>
                             <p>Performance Breakdown</p>
