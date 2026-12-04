@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import axiosInstance from "@/lib/axios";
+import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -110,8 +111,15 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
             );
             setAnalysis(data.analysis)
             setStep("results")
-        } catch (error: any) {
-            setError(error?.response?.data?.message)
+        } catch (error: unknown) {
+            if (axios.isAxiosError(error)) {
+                setError(
+                    error.response?.data?.message || "Failed to analyze resume"
+                );
+            } else {
+                setError("An unexpected error occurred");
+            }
+
             setStep("upload");
         } finally {
             clearInterval(interval);
