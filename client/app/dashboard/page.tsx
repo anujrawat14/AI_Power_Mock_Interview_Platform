@@ -117,8 +117,14 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
             clearInterval(interval);
         }
 
-    }
+    };
 
+    const reset = () => {
+        setFile(null);
+        setAnalysis(null);
+        setError(null);
+        setStep("upload");
+    };
 
 
 }
