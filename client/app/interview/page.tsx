@@ -19,7 +19,9 @@ import { useRouter, useSearchParams } from "next/navigation"
 const Page = () => {
     const router = useRouter();
     const { isLoggedIn, isLoading: authLoading, user } = useAuth()
-    
+    const searchParams = useSearchParams()
+    const domain = searchParams.get("domain") || "general"
+
     return (
         <div>
 
