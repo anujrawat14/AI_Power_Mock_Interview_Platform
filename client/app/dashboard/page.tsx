@@ -87,13 +87,16 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
     };
 
     const handleAnalyze = async () => {
-        if (!file) return
+        if (!file) return;
+
         setStep("analyzing")
         setError(null)
         let idx = 0
-        const interval = set interval(() => {
 
-        })
+        const interval = setInterval(() => {
+            idx = (idx + 1) % analyzingSteps.length
+            setAnalyzingStep(idx)
+        }, 1100)
     }
 
 
