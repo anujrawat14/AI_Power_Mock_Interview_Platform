@@ -5,7 +5,6 @@ import { Card } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import axiosInstance from "@/lib/axios";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Message } from "radix-ui/form";
 import React, { useCallback, useEffect, useState } from "react";
 import ChatContainer from "./chatContainer";
 import InputBox from "./inputBox";
@@ -55,17 +54,17 @@ const InterviewContent = () => {
     const [questionsAnswered, setQuestionsAnswered] = useState(0);
     const [elapsedSeconds, setElapsedSeconds] = useState(0);
     const [showExitConfirm, setShowExitConfirm] = useState(false);
-    const [sessionStartTime] = useState(() => Date.now());
+
 
 
 
     const startInterview = useCallback(async () => {
         try {
             setIsLoading(true)
-            const { data } = await axiosInstance.post("/api/interviews/start", { domain })
+            const { data } = await axiosInstance.post("/api/interviews/start", { domain, })
 
             if (data) {
-                setSessionId(data.id)
+                setSessionId(data.sessionId);
                 setQuestionsAnswered(0)
                 setMessages([
                     {
@@ -169,7 +168,6 @@ const InterviewContent = () => {
 
 
     if (authLoading) return null;
-    if (!isLoggedIn) return null;
     if (!isLoggedIn) return null;
 
     const score = interviewScore ?? 0;
