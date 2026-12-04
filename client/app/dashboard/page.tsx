@@ -47,6 +47,49 @@ const INTERVIEW_DOMAINS = [
     { label: "General", icon: "🎯", desc: "Behavioural & fundamentals" },
 ];
 
+function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }) {
+    const filerref = useRef<HTMLInputElement>(null)
+    const [file, setFile] = useState<File | null>(null)
+    const [dragging, setDragging] = useState(false)
+    const [analysis, setAnalysis] = useState<ResumeAnalysis | null>(null)
+    const [error, setError] = useState<string | null>(null)
+    const [step, setStep] = useState<"upload" | "analyzing" | "results">("upload")
+
+    const [analyzingStep, setAnalyzingStep] = useState(0)
+
+    const analyzingSteps = [
+        "Reading your resume…",
+        "Detecting skills & technologies…",
+        "Mapping to interview domains…",
+        "Generating recommendations…",
+    ];
+
+    const handleFile = (f: File) => {
+        const allowed = [
+            "application/pdf",
+            "text/plain",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ]
+        if (!allowed.includes(f.type)) {
+            setError("please upload a PDF, DOCX ,DOC or TXT file")
+            return;
+        }
+        if (f.size > 5 * 1024 * 1024) {
+            setError("FIle must be under  5 mb")
+            return;
+        }
+        setFile(f);
+        setError(null)
+        setAnalysis(null)
+        setStep("upload")
+
+    }
+
+
+
+}
+
 const Page = () => {
 
     const router = useRouter();
