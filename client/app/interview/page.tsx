@@ -12,9 +12,14 @@
 
 // export default Page;
 
-import React from 'react'
+"use client"
+import { useAuth } from "@/hooks/useAuth"
+import { useRouter, useSearchParams } from "next/navigation"
 
 const Page = () => {
+    const router = useRouter();
+    const { isLoggedIn, isLoading: authLoading, user } = useAuth()
+    
     return (
         <div>
 
