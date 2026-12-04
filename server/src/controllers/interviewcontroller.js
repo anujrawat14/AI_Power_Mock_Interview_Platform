@@ -100,7 +100,7 @@ const submitAnswer = async (req, res) => {
                 }
             ],
             temperature: 0.7,
-            max_token: 200
+            max_tokens: 200
         })
         const feedback = feedBackResponse.choices[0].message.content
 
