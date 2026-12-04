@@ -84,6 +84,16 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
         setAnalysis(null)
         setStep("upload")
 
+    };
+
+    const handleAnalyze = async () => {
+        if (!file) return
+        setStep("analyzing")
+        setError(null)
+        let idx = 0
+        const interval = set interval(() => {
+
+        })
     }
 
 
