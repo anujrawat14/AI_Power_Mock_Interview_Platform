@@ -18,6 +18,4 @@ const authProtected = (req, res, next) => {
 }
 
 
-
-
 module.exports = authProtected
