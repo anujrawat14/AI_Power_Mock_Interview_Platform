@@ -81,7 +81,7 @@ const submitAnswer = async (req, res) => {
         if (!interview) {
             res.status(404).json({ message: "interview session not found" })
         }
-        const feedBackResponse = await groq.chat.completion.create({
+        const feedBackResponse = await groq.chat.completions.create({
             model: "openai/gpt-oss-120b",
             messages: [
                 {
