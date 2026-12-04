@@ -96,7 +96,27 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
         const interval = setInterval(() => {
             idx = (idx + 1) % analyzingSteps.length
             setAnalyzingStep(idx)
-        }, 1100)
+        }, 1100);
+
+        try {
+            const formData = new FormData()
+            formData.append("resume", file)
+            const { data } = await axiosInstance.post(
+                "/api/resume/analyze",
+                formData,
+                {
+                    headers: { "Content-Type": "multipart/form-data" },
+                },
+            );
+            setAnalysis(data.analysis)
+            setStep("results")
+        } catch (error: any) {
+            setError(error?.response?.data?.message)
+            setStep("upload");
+        } finally {
+            clearInterval(interval);
+        }
+
     }
 
 
