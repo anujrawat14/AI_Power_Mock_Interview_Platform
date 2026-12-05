@@ -435,11 +435,33 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                                 </div>
                             </div>
 
+                            {/* Strengths */}
+                            {
+                                analysis.strengths.length > 0 && (
+                                    <div className="p-4 bg-green-500/5 border border-green-500/20 rounded-xl">
+                                        <p className="text-xs font-bold text-green-600 dark:text-green-400 mb-2.5">
+                                            ✅ Your Strengths
+                                        </p>
+                                        <ul className="space-y-1.5">
+                                            {analysis.strengths.map((s) => (
+                                                <li
+                                                    key={s}
+                                                    className="text-xs text-muted-foreground flex items-start gap-2"
+                                                >
+                                                    <span className="text-green-500 mt-0.5 flex-shrink-0">
+                                                        •
+                                                    </span>
+                                                    {s}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
 
-
-
-
-
+                            <p className="text-[11px] text-muted-foreground text-center">
+                                Click any domain above to start a tailored interview session
+                            </p>
+                            
                         </div>
                     )
                 }
