@@ -161,10 +161,17 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                         </p>
                     </div>
                 </div>
-
-
-
+                {step === "results" && (
+                    <button
+                        onClick={reset}
+                        className="text-xs text-muted-foreground hover:text-foreground border border-border/60 px-3 py-1 rounded-full transition-colors"
+                    >
+                        Upload new ↑
+                    </button>
+                )}
             </div>
+
+            
         </Card>
     )
 
