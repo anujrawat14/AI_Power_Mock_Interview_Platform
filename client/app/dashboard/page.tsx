@@ -196,7 +196,16 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                                         : "border-border/50 hover:border-primary/40 hover:bg-muted/30"
                                     }`}
                             >
-
+                                <input
+                                    ref={fileRef}
+                                    type="file"
+                                    accept=".pdf,.doc,.docx,.txt"
+                                    className="hidden"
+                                    onChange={(e) => {
+                                        const f = e.target.files?.[0];
+                                        if (f) handleFile(f);
+                                    }}
+                                />
 
                             </div>
                         </div>
