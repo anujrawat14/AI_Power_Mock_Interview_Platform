@@ -335,9 +335,65 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                         </div>
                     )}
 
-                    
+                {/* Results */}
+                {
+                    step === "results" && analysis && (
+                        <div className="space-y-5">
+                            {/* Summary */}
+                            <div className="p-4 bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/20 rounded-xl">
+                                <div className="flex items-center gap-2 mb-2">
+                                    <span className="text-lg">🧠</span>
+                                    <p className="text-xs font-bold text-foreground">AI Summary</p>
+                                    <span
+                                        className={`ml-auto text-xs font-bold px-2 py-0.5 rounded-full border ${analysis.experienceLevel === "Senior"
+                                            ? "bg-purple-500/10 text-purple-500 border-purple-500/20"
+                                            : analysis.experienceLevel === "Mid"
+                                                ? "bg-blue-500/10 text-blue-500 border-blue-500/20"
+                                                : "bg-green-500/10 text-green-600 border-green-500/20"
+                                            }`}
+                                    >
+                                        {analysis.experienceLevel} Level
+                                    </span>
+                                </div>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                    {analysis.summary}
+                                </p>
+                            </div>
+
+                            {/* Skills */}
+                            {
+                                analysis.skillsDetected.length > 0 && (
+                                    <div>
+                                        <p className="text-xs font-bold text-foreground mb-2">
+                                            🛠 Skills Detected
+                                        </p>
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {analysis.skillsDetected.map((skill) => (
+                                                <span
+                                                    key={skill}
+                                                    className="text-xs bg-primary/10 text-primary border border-primary/20 px-2.5 py-0.5 rounded-full font-medium"
+                                                >
+                                                    {skill}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
+                            {/* Recommended domains */}
+                            <div>
+                                <p className="text-xs font-bold text-foreground mb-2.5">
+                                    🎯 Recommended Interview Domains
+                                </p>
+                                
+
+                            </div>
 
 
+
+                        </div>
+                    )
+                }
 
             </div>
 
