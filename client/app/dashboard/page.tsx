@@ -249,6 +249,46 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                                     ⚠️ {error}
                                 </p>
                             )}
+
+                            {
+                                !file && (
+                                    <div className="grid grid-cols-2 gap-2">
+                                        {
+                                            [
+                                                {
+                                                    icon: "🔍",
+                                                    label: "Skills Detection",
+                                                    desc: "Frameworks, languages, tools",
+                                                },
+                                                {
+                                                    icon: "📊",
+                                                    label: "Experience Level",
+                                                    desc: "Junior / Mid / Senior",
+                                                },
+                                                {
+                                                    icon: "🎯",
+                                                    label: "Domain Matching",
+                                                    desc: "Best-fit interview areas",
+                                                },
+                                                {
+                                                    icon: "💪",
+                                                    label: "Strength Analysis",
+                                                    desc: "Your competitive edge",
+                                                },
+                                            ].map((item)=>(
+                                                <div
+                                                key={item.label}>
+                                                    
+                                                </div>
+                                            ))
+                                        }
+                                    </div>
+                                )
+                            }
+
+
+
+
                         </div>
                     )
                 }
