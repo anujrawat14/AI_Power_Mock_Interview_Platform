@@ -275,10 +275,20 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                                                     label: "Strength Analysis",
                                                     desc: "Your competitive edge",
                                                 },
-                                            ].map((item)=>(
+                                            ].map((item) => (
                                                 <div
-                                                key={item.label}>
-                                                    
+                                                    key={item.label}
+                                                    className="flex items-start gap-2 p-3 rounded-xl bg-muted/30 border border-border/40"
+                                                >
+                                                    <span className="text-base flex-shrink-0">{item.icon}</span>
+                                                    <div>
+                                                        <p className="text-xs font-semibold text-foreground">
+                                                            {item.label}
+                                                        </p>
+                                                        <p className="text-[11px] text-muted-foreground">
+                                                            {item.desc}
+                                                        </p>
+                                                    </div>
                                                 </div>
                                             ))
                                         }
