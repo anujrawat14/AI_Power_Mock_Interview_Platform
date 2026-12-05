@@ -134,9 +134,17 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
         setStep("upload");
     };
 
-    const levelColor = () => {
-
-    }
+    const levelColor = (l: string) =>
+        l === "Senior"
+            ? "text-purple-500"
+            : l === "Mid"
+                ? "text-blue-500"
+                : "text-green-500";
+    return (
+        <Card>
+            
+        </Card>
+    )
 
 
 }
