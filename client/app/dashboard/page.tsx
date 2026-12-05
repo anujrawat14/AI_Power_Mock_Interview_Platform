@@ -207,7 +207,48 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                                     }}
                                 />
 
+                                {file ? (
+                                    <div className="flex items-center justify-center gap-3">
+                                        <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-2xl">
+                                            📋
+                                        </div>
+                                        <div className="text-left">
+                                            <p className="text-sm font-semibold text-foreground truncate max-w-[200px]">
+                                                {file.name}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground mt-0.5">
+                                                {(file.size / 1024).toFixed(0)} KB ·{" "}
+                                                {file.type.includes("pdf") ? "PDF" : "Document"}
+                                            </p>
+                                        </div>
+                                        <button
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                reset();
+                                            }}
+                                            className="ml-1 w-7 h-7 rounded-full bg-muted hover:bg-muted/60 flex items-center justify-center text-xs text-muted-foreground flex-shrink-0"
+                                        >
+                                            ✕
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-2">
+                                        <div className="text-4xl mb-3">☁️</div>
+                                        <p className="text-sm font-semibold text-foreground">
+                                            Drop your resume here
+                                        </p>
+                                        <p className="text-xs text-muted-foreground">
+                                            or click to browse · PDF, DOC, DOCX, TXT · Max 5 MB
+                                        </p>
+                                    </div>
+                                )}
+
                             </div>
+                            {error && (
+                                <p className="text-xs text-destructive bg-destructive/10 border border-destructive/20 px-3 py-2.5 rounded-xl">
+                                    ⚠️ {error}
+                                </p>
+                            )}
                         </div>
                     )
                 }
