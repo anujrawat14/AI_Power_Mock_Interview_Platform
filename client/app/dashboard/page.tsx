@@ -49,7 +49,7 @@ const INTERVIEW_DOMAINS = [
 ];
 
 function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }) {
-    const filerref = useRef<HTMLInputElement>(null)
+    const fileRef = useRef<HTMLInputElement>(null)
     const [file, setFile] = useState<File | null>(null)
     const [dragging, setDragging] = useState(false)
     const [analysis, setAnalysis] = useState<ResumeAnalysis | null>(null)
@@ -171,7 +171,42 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                 )}
             </div>
 
-            
+            <div className="p-5">
+                {/* upload */}
+                {
+                    step === "upload" && (
+                        <div className="space-y-4">
+                            <div
+                                onDragOver={(e) => {
+                                    e.preventDefault();
+                                    setDragging(true);
+                                }}
+                                onDragLeave={() => setDragging(false)}
+                                onDrop={(e) => {
+                                    e.preventDefault();
+                                    setDragging(false);
+                                    const f = e.dataTransfer.files[0];
+                                    if (f) handleFile(f);
+                                }}
+                                onClick={() => fileRef.current?.click()}
+                                className={`relative border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 ${dragging
+                                    ? "border-primary bg-primary/5 scale-[1.01]"
+                                    : file
+                                        ? "border-primary/40 bg-primary/[0.03]"
+                                        : "border-border/50 hover:border-primary/40 hover:bg-muted/30"
+                                    }`}
+                            >
+
+
+                            </div>
+                        </div>
+                    )
+                }
+
+
+            </div>
+
+
         </Card>
     )
 
