@@ -135,7 +135,7 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
     };
 
 
-    
+
 
 }
 
