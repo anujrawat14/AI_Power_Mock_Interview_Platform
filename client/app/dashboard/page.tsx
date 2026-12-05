@@ -820,13 +820,9 @@ const Page = () => {
                             </div>
                         )}
 
-                    {
-                        activeTab === "resume" && (
-                            <div>
-                                Resume
-                            </div>
-                        )
-                    }
+                    {activeTab === "resume" && (
+                        <ResumePanel onDomainSelect={handleSelectDomain} />
+                    )}
 
                 </section>
             </div>
