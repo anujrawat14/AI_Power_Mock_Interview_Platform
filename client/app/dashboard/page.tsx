@@ -461,18 +461,11 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                             <p className="text-[11px] text-muted-foreground text-center">
                                 Click any domain above to start a tailored interview session
                             </p>
-                            
                         </div>
-                    )
-                }
-
+                    )}
             </div>
-
-
         </Card>
     )
-
-
 }
 
 const Page = () => {
