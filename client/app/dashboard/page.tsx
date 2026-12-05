@@ -134,7 +134,9 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
         setStep("upload");
     };
 
+    const levelColor = () => {
 
+    }
 
 
 }
