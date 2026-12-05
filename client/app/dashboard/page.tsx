@@ -380,14 +380,63 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                                     </div>
                                 )}
 
+
                             {/* Recommended domains */}
                             <div>
                                 <p className="text-xs font-bold text-foreground mb-2.5">
                                     🎯 Recommended Interview Domains
                                 </p>
-                                
-
+                                <div className="space-y-2">
+                                    {analysis.recommendedDomains.map((rec, i) => {
+                                        const meta = INTERVIEW_DOMAINS.find(
+                                            (d) => d.label === rec.label,
+                                        );
+                                        return (
+                                            <button
+                                                key={rec.label}
+                                                onClick={() => onDomainSelect(rec.label)}
+                                                className="w-full flex items-center gap-3 p-3.5 rounded-xl border border-border/60 hover:border-primary hover:bg-primary/5 transition-all group text-left"
+                                            >
+                                                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-muted/50 border border-border/40 flex items-center justify-center text-xl group-hover:border-primary/30 transition-colors">
+                                                    {meta?.icon || "🎯"}
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <div className="flex items-center gap-2 mb-0.5">
+                                                        {i === 0 && (
+                                                            <span className="text-[10px] bg-gradient-to-r from-primary to-accent text-white font-bold px-2 py-0.5 rounded-full">
+                                                                TOP PICK
+                                                            </span>
+                                                        )}
+                                                        <p className="text-sm font-semibold text-foreground truncate">
+                                                            {rec.label}
+                                                        </p>
+                                                    </div>
+                                                    <p className="text-xs text-muted-foreground truncate">
+                                                        {rec.reason}
+                                                    </p>
+                                                </div>
+                                                <div className="flex flex-col items-end gap-1 flex-shrink-0">
+                                                    <p className="text-xs font-bold text-primary">
+                                                        {rec.confidence}%
+                                                    </p>
+                                                    <div className="w-14 h-1.5 bg-border rounded-full overflow-hidden">
+                                                        <div
+                                                            className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
+                                                            style={{ width: `${rec.confidence}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                                <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-sm ml-1">
+                                                    →
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
                             </div>
+
+
+
 
 
 
