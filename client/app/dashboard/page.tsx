@@ -290,18 +290,53 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                                                         </p>
                                                     </div>
                                                 </div>
-                                            ))
-                                        }
+                                            ))}
                                     </div>
-                                )
-                            }
+                                )}
 
-
-
-
+                            <Button
+                                onClick={handleAnalyze}
+                                disabled={!file}
+                                className="w-full rounded-xl bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white font-semibold py-5 disabled:opacity-40 disabled:cursor-not-allowed"
+                            >
+                                🤖 Analyze Resume with AI
+                            </Button>
                         </div>
-                    )
-                }
+                    )}
+
+                {/* Analyzing */}
+                {
+                    step === "analyzing" && (
+                        <div className="py-10 flex flex-col items-center gap-6">
+                            <div className="relative w-16 h-16">
+                                <div className="absolute inset-0 rounded-full border-4 border-primary/20" />
+                                <div className="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin" />
+                                <div className="absolute inset-0 flex items-center justify-center text-2xl">
+                                    🤖
+                                </div>
+                            </div>
+                            <div className="text-center space-y-1.5">
+                                <p className="text-sm font-bold text-foreground">
+                                    Groq AI is reading your resume…
+                                </p>
+                                <p className="text-xs text-muted-foreground transition-all duration-300">
+                                    {analyzingSteps[analyzingStep]}
+                                </p>
+                            </div>
+                            <div className="w-64 bg-border/50 rounded-full h-1.5 overflow-hidden">
+                                <div
+                                    className="h-full bg-gradient-to-r from-primary to-accent rounded-full animate-pulse"
+                                    style={{ width: "70%" }}
+                                />
+                            </div>
+                            <p className="text-[11px] text-muted-foreground">
+                                This usually takes 5–10 seconds
+                            </p>
+                        </div>
+                    )}
+
+                    
+
 
 
             </div>
