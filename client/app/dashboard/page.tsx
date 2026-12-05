@@ -142,14 +142,28 @@ function ResumePanel({ onDomainSelect }: { onDomainSelect: (d: string) => void }
                 : "text-green-500";
     return (
         <Card className="border border-border/50 overflow-hidden">
-            
+
             {/* Header */}
             <div className="px-5 py-4 border-b border-border/40 flex items-center justify-between">
+
                 <div className="flex items-center gap-3">
+
                     <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 flex items-center justify-center text-lg">
                         📄
                     </div>
+
+                    <div>
+                        <p className="text-sm font-bold text-foreground">
+                            AI Resume Analysis
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                            Upload your resume · Get domain recommendations
+                        </p>
+                    </div>
                 </div>
+
+
+
             </div>
         </Card>
     )
