@@ -1,9 +1,9 @@
 
-const groq = require("groq-sdk")
+const Groq = require("groq-sdk")
 const pdfjslib = require("pdfjs-dist/legacy/build/pdf.mjs")
 
 // Create a Groq client using the API key from .env
-const Groq = new groq({
+const groq = new Groq({
     apiKey: process.env.Groq_Api_Key
 })
 
@@ -36,7 +36,9 @@ async function extractTextFromPdf(buffer) {
         const content = await page.getTextContent()
 
         // Extract text strings from each page item
-        const strings = content.items.map(item => item.str)
+        const strings = content.items
+            .filter(item => typeof item.str === "string")
+            .map(item => item.str)
 
         // Combine extracted strings and add a newline after each page
         textContent += strings.join(" ") + "\n"
@@ -111,7 +113,7 @@ const analyzeResume = async (req, res) => {
         `.trim();
 
         // Send resume details and instructions to Groq AI
-        const response = await Groq.chat.completions.create({
+        const response = await groq.chat.completions.create({
             model: "openai/gpt-oss-120b",
             messages: [
                 {

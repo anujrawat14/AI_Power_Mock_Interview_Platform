@@ -10,6 +10,20 @@ const interviewRoutes = require('./routes/interview')
 const resumeRoutes = require("./routes/resume")
 
 // Connect MongoDB
+// const startServer = async () => {
+//     try {
+//         await connectDB()
+
+//         app.listen(PORT, () => {
+//             console.log(`Server is running on port ${PORT}`)
+//         })
+//     } catch (error) {
+//         console.error("Failed to start server:", error.message)
+//         process.exit(1)
+//     }
+// }
+
+// startServer()
 connectDB()
 
 const app = express()
@@ -31,7 +45,7 @@ app.use('/api/interviews', interviewRoutes)
 app.use('/api/resume', resumeRoutes)
 
 
-const PORT = process.env.PORT
+const PORT = process.env.PORT || 5000
 
 //HOME route
 app.get("/", (req, res) => {
