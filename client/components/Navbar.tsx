@@ -1,39 +1,37 @@
-"use client"
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Button } from './ui/button';
+import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
+import { useEffect, useState } from "react";
 
-import { useEffect, useState } from 'react'
+export function Navbar() {
+    const router = useRouter();
+    const pathname = usePathname();
 
+    // ✅ Single source of truth — no more getToken() / removeToken()
+    const { isLoggedIn, user, logout, isLoading } = useAuth();
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
-const Navbar = () => {
-
-    const pathname = usePathname()
-    const [mobileOpen, setMobileOpen] = useState(false)
-    const [scrolled, setScrolled] = useState(false)
-    const isLoggedIn = false //authentication login
-
-    const user = {
-        userName: "ANUJ",
-        email: "john@doe.in",
-        createdAt: "2024-01-08",
-        updatedAt: "2024-901-10-1",
-        _id: "1213121"
-    }
-
-    const logout = () => { }
-
+    // Scroll detection
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 12);
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
-    }, [])
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
+    // Close mobile menu on route change
     useEffect(() => {
-        setMobileOpen(false)
-    }, [pathname])
-    const isActive = (path: string) => pathname === path
+        setMobileOpen(false);
+    }, [pathname]);
+
+    const isActive = (path: string) => pathname === path;
+
+    // User's first initial for avatar
+    const initial = user?.userName?.charAt(0).toUpperCase() ?? "U";
+    const firstName = user?.userName?.split(" ")[0] ?? "there";
 
     const navLinks = isLoggedIn
         ? [
@@ -47,8 +45,7 @@ const Navbar = () => {
             { href: "/#domains", label: "Domains", icon: "🧩" },
         ];
 
-    const initial = user?.userName?.charAt(0)?.toUpperCase() || "U"
-    const firstName = user?.userName?.split(" ")[0] || "user"
+    if (isLoading) return null;
 
     return (
         <nav
@@ -85,10 +82,7 @@ const Navbar = () => {
                     {/* ── Desktop Nav Links ── */}
                     <div className="hidden md:flex items-center gap-1">
                         {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                onClick={() => setMobileOpen(false)}>
+                            <Link key={link.href} href={link.href}>
                                 <button
                                     className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${isActive(link.href)
                                         ? "text-primary bg-primary/10"
@@ -218,7 +212,7 @@ const Navbar = () => {
                                 </div>
                                 <div className="min-w-0">
                                     <p className="text-sm font-semibold text-foreground truncate">
-                                        {user?.name ?? "Welcome back"}
+                                        {user?.userName ?? "Welcome back"}
                                     </p>
                                     <p className="text-xs text-muted-foreground truncate">
                                         {user?.email ?? "Ready to practice?"}
@@ -268,7 +262,5 @@ const Navbar = () => {
                 </div>
             </div>
         </nav>
-    )
+    );
 }
-
-export default Navbar
