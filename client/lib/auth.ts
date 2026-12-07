@@ -9,6 +9,8 @@ export interface storedUser {
     createdAt: string
 }
 
+// ── Token ─────────────────────────────────────────────────
+
 // Retrieve the authentication token.
 export const getToken = () => {
     // server main run krega toh null return hoga
@@ -26,6 +28,8 @@ export const setToken = (token: string): void => {
 export const removeToken = (): void => {
     localStorage.removeItem(TOKEN_KEY)
 }
+
+// ── User ──────────────────────────────────────────────────
 
 // retrieve stored user information.
 export const getStoredUser = (): storedUser | null => {
